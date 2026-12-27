@@ -1,5 +1,7 @@
 # EduAL-KG (RQ2 Focus): Cold-Start Recommendation Quality via Active Learning
 
+**Authors:** Mohati Ahmed, En-naqadi Anas
+
 **Research Question (RQ2):** *How strongly does proactive pedagogical querying improve ranking metrics (NDCG@5, NDCG@10, MRR, Hit@K, utility ratio) when interaction history is completely empty, and how robust is it to learner self-report noise?*
 
 > **Backup Notice:** The earlier multi-RQ version covering RQ1, RQ2, and RQ3 is preserved untouched in [`backup_all_rqs/`](backup_all_rqs/).
