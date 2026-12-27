@@ -1,0 +1,62 @@
+[
+  {
+    "id": "demo_de_proposal",
+    "label": "Data Engineering (Proposal Example)",
+    "initial_prompt": "I want to learn data engineering; I know basic Python, but no SQL.",
+    "description": "Directly reproduces the motivating cold-start prompt from the project proposal.",
+    "latent_goal": "data_engineering",
+    "known_concepts": ["programming_basics", "python", "math_basics"],
+    "unknown_concepts": ["sql", "databases_design", "etl_pipelines", "linux_cli", "distributed_systems"],
+    "target_attributes": {"difficulty": "beginner", "duration_tier": "short", "format": "project_based", "pace": "self_paced"}
+  },
+  {
+    "id": "demo_recsys_grad",
+    "label": "AI / RecSys Researcher",
+    "initial_prompt": "I have strong math and Python skills and want to specialize in recommender systems or LLM agents.",
+    "description": "Ambiguous goal between Data Science (RecSys) and AI/NLP (LLM Agents) with missing API/optimization status.",
+    "latent_goal": "data_science",
+    "known_concepts": ["math_basics", "programming_basics", "python", "linear_algebra", "probability_stats", "pandas_numpy", "data_structures", "ml_fundamentals"],
+    "unknown_concepts": ["calculus", "optimization", "deep_learning", "nlp", "backend_apis"],
+    "target_attributes": {"difficulty": "advanced", "duration_tier": "medium", "format": "balanced", "pace": "cohort_guided"}
+  },
+  {
+    "id": "demo_ambiguous_beginner",
+    "label": "Vague Complete Cold-Start",
+    "initial_prompt": "I want to start a career in tech and data, maybe build something useful quickly.",
+    "description": "Maximally high-entropy prompt across domains, skills, difficulty, and schedule.",
+    "latent_goal": "software_eng",
+    "known_concepts": ["programming_basics"],
+    "unknown_concepts": ["javascript", "python", "sql", "linux_cli", "networking_basics", "math_basics"],
+    "target_attributes": {"difficulty": "beginner", "duration_tier": "short", "format": "project_based", "pace": "self_paced"}
+  },
+  {
+    "id": "demo_cloud_security",
+    "label": "Cloud vs Cybersecurity Pivot",
+    "initial_prompt": "I know Linux and networking well, looking to move into cloud or cybersecurity defense.",
+    "description": "Strong systems foundation with domain ambiguity between Cloud/DevOps and Cybersecurity.",
+    "latent_goal": "cybersecurity",
+    "known_concepts": ["computer_arch", "linux_cli", "networking_basics", "git_vcs"],
+    "unknown_concepts": ["os_security", "cryptography", "http_web", "docker", "cloud_aws"],
+    "target_attributes": {"difficulty": "intermediate", "duration_tier": "medium", "format": "balanced", "pace": "cohort_guided"}
+  },
+  {
+    "id": "demo_llm_builder",
+    "label": "LLM & RAG Engineer",
+    "initial_prompt": "I want to build production LLM agents and RAG systems using deep learning.",
+    "description": "Clear specialization target, but system must verify prerequisite readiness to avoid drop-out risk.",
+    "latent_goal": "ai_nlp",
+    "known_concepts": ["programming_basics", "python", "math_basics", "linear_algebra", "probability_stats", "calculus", "optimization", "ml_fundamentals", "deep_learning", "nlp", "http_web", "sql", "backend_apis"],
+    "unknown_concepts": ["docker", "ci_cd"],
+    "target_attributes": {"difficulty": "advanced", "duration_tier": "medium", "format": "project_based", "pace": "self_paced"}
+  },
+  {
+    "id": "demo_ml_gap",
+    "label": "Aspiring ML Engineer (Hidden Gap)",
+    "initial_prompt": "I want an advanced deep learning course to boost my resume.",
+    "description": "Over-ambitious goal with hidden prerequisite gaps in calculus and probability — tests drop-out risk detection!",
+    "latent_goal": "ai_nlp",
+    "known_concepts": ["programming_basics", "python"],
+    "unknown_concepts": ["math_basics", "linear_algebra", "probability_stats", "calculus", "ml_fundamentals", "optimization"],
+    "target_attributes": {"difficulty": "intermediate", "duration_tier": "short", "format": "project_based", "pace": "self_paced"}
+  }
+]
