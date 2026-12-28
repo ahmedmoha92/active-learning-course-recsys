@@ -57,22 +57,22 @@ Then open `http://localhost:5173`.
 | Policy | NDCG@5 | NDCG@10 | MRR | Hit@1 | Hit@3 | Hit@5 | U-Ratio |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Passive (0 turns) | 0.3456 | 0.4237 | 0.2784 | 0.120 | 0.313 | 0.460 | 0.656 |
-| Random | 0.4571 | 0.5319 | 0.3610 | 0.173 | 0.467 | 0.607 | 0.752 |
-| Static Onboarding | 0.7627 | 0.8306 | 0.5535 | 0.327 | 0.740 | **0.893** | 0.890 |
-| Greedy LLM Heuristic | 0.7159 | 0.8041 | 0.5873 | 0.420 | 0.693 | 0.833 | 0.913 |
-| **AL-EIG (Ours, λ = 0)** | **0.7642** | **0.8414** | **0.6443** | **0.467** | **0.800** | 0.860 | **0.924** |
-| AL-PEIG (λ = 0.32) | 0.6998 | 0.7932 | 0.5666 | 0.373 | 0.693 | 0.807 | 0.908 |
+| Random | 0.4577 | 0.5341 | 0.3612 | 0.173 | 0.467 | 0.607 | 0.753 |
+| Static Onboarding | 0.7628 | 0.8307 | 0.5538 | 0.327 | 0.740 | **0.893** | 0.890 |
+| Greedy LLM Heuristic | 0.7155 | 0.8037 | 0.5875 | 0.420 | 0.700 | 0.833 | 0.913 |
+| **AL-EIG (Ours, λ = 0)** | **0.7635** | **0.8406** | **0.6556** | **0.493** | **0.780** | 0.860 | **0.928** |
+| AL-PEIG (λ = 0.32) | 0.7015 | 0.7939 | 0.5670 | 0.373 | 0.700 | 0.807 | 0.909 |
 
 ### Headline Findings
-- **Vs. Passive:** `NDCG@5` **+121.1%** ($p = 5.1 \times 10^{-21}$, $d = 1.205$), `NDCG@10` **+98.6%**, `MRR` **+131.4%** ($p = 2.7 \times 10^{-15}$), strict `Hit@1` **0.120 → 0.467**, `U-Ratio` **0.656 → 0.924**.
-- **Vs. Active Baselines (Targeted Gains):** Against Static Onboarding (which matches `NDCG@5`, $p = 0.822$, and has higher `Hit@5`), AL-EIG wins significantly on strict `Hit@1` (`+14.0 pp`, $p = 0.0092$) and `U-Ratio` (`+0.0342`, $p = 0.0020$). Against Greedy LLM, AL-EIG improves `NDCG@5` (`+0.0483`, $p = 0.0260$), with smaller non-significant edges on `MRR` and `Hit@1`.
-- **AL-PEIG finding:** Over-weighting risk ($\lambda = 0.32$) hurts ranking quality (`−0.0644` NDCG@5 vs. AL-EIG) because it probes concepts before disambiguating the learner's target domain.
-- **Noise robustness (`N = 100`, `T = 6`):** AL-EIG leads from **0%** noise (`NDCG@5 = 0.813`, `MRR = 0.697`, `Hit@1 = 0.520`) through **15%** noise (`NDCG@5 = 0.693`, `MRR = 0.606`, `Hit@1 = 0.440`), while Static slightly edges `NDCG@5` at extreme **25%** noise (`0.615` vs. `0.608`).
+- **Vs. Passive:** `NDCG@5` **+120.9%** ($p = 5.4 \times 10^{-21}$, $d = 1.201$), `NDCG@10` **+98.4%**, `MRR` **+135.5%** ($p = 8.3 \times 10^{-16}$), strict `Hit@1` **0.120 → 0.493**, `U-Ratio` **0.656 → 0.928**.
+- **Vs. Active Baselines (Targeted Gains):** Against Static Onboarding (which matches `NDCG@5`, $p = 0.876$, and has higher `Hit@5`), AL-EIG wins significantly on strict `Hit@1` (`+16.7 pp`, $p = 0.0023$), `MRR` (`+0.1018`, $p = 0.0095$), and `U-Ratio` (`+0.0381`, $p = 0.0007$). Against Greedy LLM, AL-EIG shows a modest advantage on `NDCG@5` (`+0.0480`, uncorrected $p = 0.0210$, which may not survive multiple-comparison correction), with non-significant edges on `MRR` and `Hit@1`.
+- **AL-PEIG finding:** Over-weighting risk ($\lambda = 0.32$) hurts ranking quality (`−0.0620` NDCG@5 vs. AL-EIG) because it probes concepts before disambiguating the learner's target domain.
+- **Noise robustness (`N = 100`, `T = 6`):** AL-EIG leads from **0%** noise (`NDCG@5 = 0.810`, `MRR = 0.707`, `Hit@1 = 0.540`) through **15%** noise (`NDCG@5 = 0.696`, `MRR = 0.617`, `Hit@1 = 0.460`), while Static slightly edges `NDCG@5` at extreme **25%** noise (`0.615` vs. `0.606`).
 
 ---
 
 ## 4. Reproducibility & Deliverables
-- **Benchmark:** `backend\experiments\run_benchmark.py` (runtime ~126s)
+- **Benchmark:** `backend\experiments\run_benchmark.py` with `$env:PYTHONHASHSEED="0"` (runtime ~99s)
 - **Figures:** `backend\experiments\generate_figures.py` → `article\figures\*.pdf/.png`
 - **Article:** `article\main.pdf` (7 pages, 1.67 MB)
 - **Presentation:** `presentation\slides_10min.md` (12 slides, 10-min script)

@@ -51,7 +51,7 @@
 \maketitle
 
 \begin{abstract}
-New learners entering digital education platforms face a severe \emph{complete cold-start} problem: with zero historical enrollments or quiz logs, static collaborative recommenders cannot infer latent knowledge states, prerequisite gaps, or learning constraints. Meanwhile, standalone Large Language Model (LLM) assistants engage in fluent dialogue but lack formal criteria governing \emph{which} missing attribute maximizes recommendation quality. This article addresses \textbf{RQ2}: \emph{how strongly does proactive pedagogical querying improve ranking metrics (NDCG@5, NDCG@10, MRR, Hit@K, and utility ratio) when interaction history is completely empty, and how robust is it to learner self-report noise?} We present \textbf{EduAL-KG}, a closed-loop conversational recommender combining clause-aware intent extraction, soft prerequisite-DAG belief propagation, Boltzmann posterior scoring, and exact Expected Information Gain (\textbf{AL-EIG}) query selection. Across a reproducible cold-start benchmark modeled on MOOCCubeX concept-prerequisite topology and ITM-Rec multi-criteria attributes ($60$ courses, $42$ concepts, $6$ domains, $N=150$ simulated learners with $5\%$ self-report noise), \textbf{AL-EIG} elevates \textbf{NDCG@5} from $0.3456$ (passive) to $\mathbf{0.7642}$ ($+0.4186$, $+121.1\%$, Wilcoxon $p=5.1\times 10^{-21}$, Cohen's $d=1.205$), \textbf{NDCG@10} from $0.4237$ to $\mathbf{0.8414}$ ($+98.6\%$), \textbf{MRR} from $0.2784$ to $\mathbf{0.6443}$ ($+131.4\%$), strict \textbf{Hit@1} from $0.120$ to $\mathbf{0.467}$ ($+34.7$ pp, $p=2.9\times 10^{-10}$), and \textbf{Oracle Utility Ratio} from $0.656$ to $\mathbf{0.924}$. Compared with a strong hand-crafted static onboarding script, \textbf{AL-EIG} matches NDCG@5 ($p=0.822$; static attains higher Hit@5) while achieving statistically significant gains on strict \textbf{Hit@1} ($+14.0$ pp, $p=0.0092$) and \textbf{Utility Ratio} ($+0.0342$, $p=0.0020$), as well as higher MRR ($+0.0908$, $p=0.0170$). Compared with a greedy LLM heuristic, \textbf{AL-EIG} achieves higher NDCG@5 ($+0.0483$, $p=0.0260$), with smaller non-significant differences on MRR and Hit@1. Under a self-report slip/guess noise ablation ($\eta\in\{0\%,5\%,8\%,15\%,25\%\}$), \textbf{AL-EIG} leads across $0$--$15\%$ noise ($\mathrm{NDCG@5}=0.8128$ at $0\%$ and $0.6929$ at $15\%$). Finally, we describe an interactive full-stack web implementation (\texttt{FastAPI} + \texttt{React/TypeScript}) exposing live entropy telemetry, candidate EIG rankings, and DAG mastery propagation.
+New learners entering digital education platforms face a severe \emph{complete cold-start} problem: with zero historical enrollments or quiz logs, static collaborative recommenders cannot infer latent knowledge states, prerequisite gaps, or learning constraints. Meanwhile, standalone Large Language Model (LLM) assistants engage in fluent dialogue but lack formal criteria governing \emph{which} missing attribute maximizes recommendation quality. This article addresses \textbf{RQ2}: \emph{how strongly does proactive pedagogical querying improve ranking metrics (NDCG@5, NDCG@10, MRR, Hit@K, and utility ratio) when interaction history is completely empty, and how robust is it to learner self-report noise?} We present \textbf{EduAL-KG}, a closed-loop conversational recommender combining clause-aware intent extraction, soft prerequisite-DAG belief propagation, Boltzmann posterior scoring, and exact Expected Information Gain (\textbf{AL-EIG}) query selection. Across a reproducible cold-start benchmark modeled on MOOCCubeX concept-prerequisite topology and ITM-Rec multi-criteria attributes ($60$ courses, $42$ concepts, $6$ domains, $N=150$ simulated learners with $5\%$ self-report noise), \textbf{AL-EIG} elevates \textbf{NDCG@5} from $0.3456$ (passive) to $\mathbf{0.7635}$ ($+0.4179$, $+120.9\%$, Wilcoxon $p=5.4\times 10^{-21}$, Cohen's $d=1.201$), \textbf{NDCG@10} from $0.4237$ to $\mathbf{0.8406}$ ($+98.4\%$), \textbf{MRR} from $0.2784$ to $\mathbf{0.6556}$ ($+135.5\%$), strict \textbf{Hit@1} from $0.120$ to $\mathbf{0.493}$ ($+37.3$ pp, $p=2.2\times 10^{-11}$), and \textbf{Oracle Utility Ratio} from $0.656$ to $\mathbf{0.928}$. Compared with a strong hand-crafted static onboarding script, \textbf{AL-EIG} matches NDCG@5 ($p=0.876$; static attains higher Hit@5) while achieving statistically significant gains on strict \textbf{Hit@1} ($+16.7$ pp, $p=0.0023$), \textbf{MRR} ($+0.1018$, $p=0.0095$), and \textbf{Utility Ratio} ($+0.0381$, $p=0.0007$). Compared with a greedy LLM heuristic, \textbf{AL-EIG} shows a modest advantage on NDCG@5 ($+0.0480$, uncorrected $p=0.0210$), with non-significant differences on MRR, Hit@1, and Utility Ratio. Under a self-report slip/guess noise ablation ($\eta\in\{0\%,5\%,8\%,15\%,25\%\}$), \textbf{AL-EIG} leads across $0$--$15\%$ noise ($\mathrm{NDCG@5}=0.8101$ at $0\%$ and $0.6964$ at $15\%$). Finally, we describe an interactive full-stack web implementation (\texttt{FastAPI} + \texttt{React/TypeScript}) exposing live entropy telemetry, candidate EIG rankings, and DAG mastery propagation.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -184,11 +184,11 @@ Ground-truth utilities $U_\ell^*(c)$ penalize missing hard prerequisites (multip
 \subsection{Cold-Start Ranking Quality}
 Table~\ref{tab:main_results} and Fig.~\ref{fig:bars} show that proactive pedagogical querying delivers large, highly significant cold-start gains over passive and random baselines. Relative to the passive baseline ($T=0$), \textbf{AL-EIG} achieves:
 \begin{itemize}
-    \item \textbf{NDCG@5:} $0.3456 \rightarrow \mathbf{0.7642}$ ($+0.4186$, \textbf{+121.1\%}, $p=5.1\times 10^{-21}$, $d=1.205$),
-    \item \textbf{NDCG@10:} $0.4237 \rightarrow \mathbf{0.8414}$ ($+0.4177$, \textbf{+98.6\%}),
-    \item \textbf{MRR:} $0.2784 \rightarrow \mathbf{0.6443}$ ($+0.3659$, \textbf{+131.4\%}, $p=2.7\times 10^{-15}$, $d=0.837$),
-    \item \textbf{Strict Hit@1 / Hit@3:} $0.120 \rightarrow \mathbf{0.467}$ ($+34.7$ pp, $p=2.9\times 10^{-10}$) / $0.313 \rightarrow \mathbf{0.800}$,
-    \item \textbf{Utility Ratio:} $0.656 \rightarrow \mathbf{0.924}$ ($+0.2688$, $p=4.9\times 10^{-19}$, $d=1.062$).
+    \item \textbf{NDCG@5:} $0.3456 \rightarrow \mathbf{0.7635}$ ($+0.4179$, \textbf{+120.9\%}, $p=5.4\times 10^{-21}$, $d=1.201$),
+    \item \textbf{NDCG@10:} $0.4237 \rightarrow \mathbf{0.8406}$ ($+0.4169$, \textbf{+98.4\%}),
+    \item \textbf{MRR:} $0.2784 \rightarrow \mathbf{0.6556}$ ($+0.3772$, \textbf{+135.5\%}, $p=8.3\times 10^{-16}$, $d=0.863$),
+    \item \textbf{Strict Hit@1 / Hit@3:} $0.120 \rightarrow \mathbf{0.493}$ ($+37.3$ pp, $p=2.2\times 10^{-11}$) / $0.313 \rightarrow \mathbf{0.780}$,
+    \item \textbf{Utility Ratio:} $0.656 \rightarrow \mathbf{0.928}$ ($+0.2726$, $p=3.6\times 10^{-19}$, $d=1.076$).
 \end{itemize}
 
 \begin{table*}[t]
@@ -202,11 +202,11 @@ Table~\ref{tab:main_results} and Fig.~\ref{fig:bars} show that proactive pedagog
 \textbf{Query Policy} & \textbf{NDCG@5 [95\% CI]} & \textbf{NDCG@10} & \textbf{MRR} & \textbf{Hit@1} & \textbf{Hit@3} & \textbf{Hit@5} & \textbf{U-Ratio} \\
 \midrule
 Passive (0 turns) & 0.3456 [0.2939, 0.3969] & 0.4237 & 0.2784 & 0.120 & 0.313 & 0.460 & 0.656 \\
-Random Querying & 0.4571 [0.4039, 0.5113] & 0.5319 & 0.3610 & 0.173 & 0.467 & 0.607 & 0.752 \\
-Static Onboarding & 0.7627 [0.7278, 0.7962] & 0.8306 & 0.5535 & 0.327 & 0.740 & \textbf{0.893} & 0.890 \\
-Greedy LLM Heuristic & 0.7159 [0.6788, 0.7526] & 0.8041 & 0.5873 & 0.420 & 0.693 & 0.833 & 0.913 \\
-\textbf{AL-EIG ($\lambda=0$, Ours)} & \textbf{0.7642} [0.7260, 0.8045] & \textbf{0.8414} & \textbf{0.6443} & \textbf{0.467} & \textbf{0.800} & 0.860 & \textbf{0.924} \\
-AL-PEIG ($\lambda=0.32$) & 0.6998 [0.6578, 0.7419] & 0.7932 & 0.5666 & 0.373 & 0.693 & 0.807 & 0.908 \\
+Random Querying & 0.4577 [0.4039, 0.5107] & 0.5341 & 0.3612 & 0.173 & 0.467 & 0.607 & 0.753 \\
+Static Onboarding & 0.7628 [0.7281, 0.7962] & 0.8307 & 0.5538 & 0.327 & 0.740 & \textbf{0.893} & 0.890 \\
+Greedy LLM Heuristic & 0.7155 [0.6789, 0.7524] & 0.8037 & 0.5875 & 0.420 & 0.700 & 0.833 & 0.913 \\
+\textbf{AL-EIG ($\lambda=0$, Ours)} & \textbf{0.7635} [0.7239, 0.8035] & \textbf{0.8406} & \textbf{0.6556} & \textbf{0.493} & \textbf{0.780} & 0.860 & \textbf{0.928} \\
+AL-PEIG ($\lambda=0.32$) & 0.7015 [0.6591, 0.7444] & 0.7939 & 0.5670 & 0.373 & 0.700 & 0.807 & 0.909 \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -218,7 +218,7 @@ AL-PEIG ($\lambda=0.32$) & 0.6998 [0.6578, 0.7419] & 0.7932 & 0.5666 & 0.373 & 0
 \label{fig:bars}
 \end{figure*}
 
-Against informed active baselines, the advantage of \textbf{AL-EIG} is concentrated on \emph{specific} top-rank metrics rather than uniformly significant across every metric. Compared with \textbf{Static Onboarding}---which matches AL-EIG on NDCG@5 ($\Delta=+0.0014$, $p=0.822$) and achieves higher Hit@5 ($0.893$ vs.\ $0.860$)---\textbf{AL-EIG} delivers statistically significant gains on strict \textbf{Hit@1} ($+14.0$ pp, Wilcoxon $p=0.0092$) and \textbf{Oracle Utility Ratio} ($+0.0342$, $p=0.0020$), alongside higher \textbf{MRR} ($+0.0908$, $p=0.0170$). Compared with \textbf{Greedy LLM Heuristic}, \textbf{AL-EIG} achieves a significant improvement on \textbf{NDCG@5} at $\alpha=0.05$ ($+0.0483$, $p=0.0260$), while differences on MRR ($+0.0570$, $p=0.1391$), Hit@1 ($+4.7$ pp, $p=0.3701$), and U-Ratio ($+0.0111$, $p=0.2812$) are positive but not statistically significant at $N=150$. Table~\ref{tab:sig} reports all paired Wilcoxon tests.
+Against informed active baselines, the advantage of \textbf{AL-EIG} is concentrated on \emph{specific} top-rank metrics rather than uniformly significant across every metric. Compared with \textbf{Static Onboarding}---which matches AL-EIG on NDCG@5 ($\Delta=+0.0007$, $p=0.876$) and achieves higher Hit@5 ($0.893$ vs.\ $0.860$)---\textbf{AL-EIG} delivers statistically significant gains on strict \textbf{Hit@1} ($+16.7$ pp, Wilcoxon $p=0.0023$), \textbf{MRR} ($+0.1018$, $p=0.0095$), and \textbf{Oracle Utility Ratio} ($+0.0381$, $p=0.0007$). Compared with \textbf{Greedy LLM Heuristic}, \textbf{AL-EIG} shows a modest advantage on \textbf{NDCG@5} ($+0.0480$, uncorrected $p=0.0210$, which may not survive multiple-comparison correction), while differences on MRR ($+0.0681$, $p=0.0927$), Hit@1 ($+7.3$ pp, $p=0.1658$), and U-Ratio ($+0.0155$, $p=0.1136$) are positive but not statistically significant at $N=150$. Table~\ref{tab:sig} reports all paired Wilcoxon tests.
 
 \begin{table}[t]
 \centering
@@ -230,18 +230,18 @@ Against informed active baselines, the advantage of \textbf{AL-EIG} is concentra
 \toprule
 \textbf{Baseline} & \textbf{$\Delta$ NDCG@5 ($p$)} & \textbf{$\Delta$ MRR ($p$)} & \textbf{$\Delta$ Hit@1 ($p$)} & \textbf{$\Delta$ U-Ratio ($p$)} \\
 \midrule
-Passive & $+0.4186$ ($5.1\text{e}{-21}$)$^*$ & $+0.3659$ ($2.7\text{e}{-15}$)$^*$ & $+0.3467$ ($2.9\text{e}{-10}$)$^*$ & $+0.2688$ ($4.9\text{e}{-19}$)$^*$ \\
-Random & $+0.3071$ ($5.1\text{e}{-16}$)$^*$ & $+0.2833$ ($1.4\text{e}{-10}$)$^*$ & $+0.2933$ ($1.4\text{e}{-7}$)$^*$ & $+0.1726$ ($1.8\text{e}{-13}$)$^*$ \\
-Static & $+0.0014$ ($0.822$) & $+0.0908$ ($0.017$) & $+0.1400$ ($0.009$)$^*$ & $+0.0342$ ($0.002$)$^*$ \\
-Greedy LLM & $+0.0483$ ($0.026$) & $+0.0570$ ($0.139$) & $+0.0467$ ($0.370$) & $+0.0111$ ($0.281$) \\
-AL-PEIG & $+0.0644$ ($0.014$) & $+0.0777$ ($0.017$) & $+0.0933$ ($0.043$) & $+0.0163$ ($0.125$) \\
+Passive & $+0.4179$ ($5.4\text{e}{-21}$)$^*$ & $+0.3772$ ($8.3\text{e}{-16}$)$^*$ & $+0.3733$ ($2.2\text{e}{-11}$)$^*$ & $+0.2726$ ($3.6\text{e}{-19}$)$^*$ \\
+Random & $+0.3058$ ($1.1\text{e}{-15}$)$^*$ & $+0.2944$ ($3.0\text{e}{-11}$)$^*$ & $+0.3200$ ($1.5\text{e}{-8}$)$^*$ & $+0.1750$ ($1.9\text{e}{-13}$)$^*$ \\
+Static & $+0.0007$ ($0.876$) & $+0.1018$ ($0.010$)$^*$ & $+0.1667$ ($0.002$)$^*$ & $+0.0381$ ($0.001$)$^*$ \\
+Greedy LLM & $+0.0480$ ($0.021$) & $+0.0681$ ($0.093$) & $+0.0733$ ($0.166$) & $+0.0155$ ($0.114$) \\
+AL-PEIG & $+0.0620$ ($0.023$) & $+0.0886$ ($0.010$)$^*$ & $+0.1200$ ($0.013$) & $+0.0195$ ($0.067$) \\
 \bottomrule
 \multicolumn{5}{@{}l}{\scriptsize $^*$Statistically significant at $p<0.01$ (paired Wilcoxon signed-rank test).}
 \end{tabular}
 \end{table}
 
 \subsection{Ranking Quality Progression Over Query Budget}
-Fig.~\ref{fig:curves} traces NDCG@5 and MRR from $t=0$ to $t=6$. Proactive querying yields its largest jump on the first turns, sharply separating informed active policies from passive and random baselines. Notably, \textbf{AL-EIG} maintains the highest MRR across the later budget while avoiding the over-weighting of prerequisite risk in \textbf{AL-PEIG} ($\lambda=0.32$), which delays early domain disambiguation and costs $-0.0644$ NDCG@5 ($p=0.014$) and $-0.0777$ MRR ($p=0.017$).
+Fig.~\ref{fig:curves} traces NDCG@5 and MRR from $t=0$ to $t=6$. Proactive querying yields its largest jump on the first turns, sharply separating informed active policies from passive and random baselines. Notably, \textbf{AL-EIG} maintains the highest MRR across the later budget while avoiding the over-weighting of prerequisite risk in \textbf{AL-PEIG} ($\lambda=0.32$), which delays early domain disambiguation and costs $-0.0620$ NDCG@5 ($p=0.023$) and $-0.0886$ MRR ($p=0.010$).
 
 \begin{figure*}[t]
 \centering
@@ -253,9 +253,9 @@ Fig.~\ref{fig:curves} traces NDCG@5 and MRR from $t=0$ to $t=6$. Proactive query
 \subsection{Robustness to Self-Report Response Noise}
 Real learners occasionally overestimate or underestimate their mastery. Fig.~\ref{fig:noise} and Table~\ref{tab:noise} evaluate RQ2 under symmetric slip/guess noise $\eta\in\{0\%, 5\%, 8\%, 15\%, 25\%\}$ ($N=100$, $T=6$). \textbf{AL-EIG} achieves the highest NDCG@5, MRR, Hit@1, and Utility Ratio across $0\%$--$15\%$ noise:
 \begin{itemize}
-    \item At $\eta=0\%$ (clean): $\mathrm{NDCG@5}=\mathbf{0.8128}$, $\mathrm{MRR}=\mathbf{0.6970}$, strict $\mathrm{Hit@1}=\mathbf{0.520}$, $\mathrm{U\text{-}Ratio}=\mathbf{0.957}$.
-    \item At $\eta=15\%$ (moderate): $\mathrm{NDCG@5}=\mathbf{0.6929}$ ($+0.0670$ over Static, $+0.0447$ over Greedy LLM), $\mathrm{MRR}=\mathbf{0.6057}$ ($+0.1149$ over Static), and $\mathrm{Hit@1}=\mathbf{0.440}$.
-    \item At $\eta=25\%$ (extreme): Rigid Static Onboarding ($0.6147$) slightly edges AL-EIG ($0.6077$) on NDCG@5 (both $\mathrm{Hit@1}=0.220$), while Greedy LLM attains the highest MRR ($0.4494$) and AL-PEIG the highest Hit@1 ($0.280$).
+    \item At $\eta=0\%$ (clean): $\mathrm{NDCG@5}=\mathbf{0.8101}$, $\mathrm{MRR}=\mathbf{0.7070}$, strict $\mathrm{Hit@1}=\mathbf{0.540}$, $\mathrm{U\text{-}Ratio}=\mathbf{0.958}$.
+    \item At $\eta=15\%$ (moderate): $\mathrm{NDCG@5}=\mathbf{0.6964}$ ($+0.0705$ over Static, $+0.0462$ over Greedy LLM), $\mathrm{MRR}=\mathbf{0.6174}$ ($+0.1266$ over Static), and $\mathrm{Hit@1}=\mathbf{0.460}$.
+    \item At $\eta=25\%$ (extreme): Rigid Static Onboarding ($0.6147$) slightly edges AL-EIG ($0.6059$) on NDCG@5 (both $\mathrm{Hit@1}=0.220$), while AL-PEIG attains the highest MRR ($0.4542$) and Hit@1 ($0.300$).
 \end{itemize}
 
 \begin{figure*}[t]
@@ -275,11 +275,11 @@ Real learners occasionally overestimate or underestimate their mastery. Fig.~\re
 \toprule
 \textbf{Noise $\eta$} & \textbf{Static} & \textbf{Greedy LLM} & \textbf{AL-PEIG} & \textbf{AL-EIG (Ours)} \\
 \midrule
-0\% & 0.795 / 0.597 & 0.751 / 0.600 & 0.742 / 0.598 & \textbf{0.813 / 0.697} \\
-5\% & 0.766 / 0.573 & 0.717 / 0.557 & 0.698 / 0.537 & \textbf{0.793 / 0.691} \\
-8\% & 0.726 / 0.526 & 0.680 / 0.533 & 0.680 / 0.509 & \textbf{0.756 / 0.617} \\
-15\% & 0.626 / 0.491 & 0.648 / 0.525 & 0.636 / 0.502 & \textbf{0.693 / 0.606} \\
-25\% & \textbf{0.615} / 0.447 & 0.593 / \textbf{0.449} & 0.560 / 0.443 & 0.608 / 0.419 \\
+0\% & 0.796 / 0.598 & 0.750 / 0.600 & 0.742 / 0.603 & \textbf{0.810 / 0.707} \\
+5\% & 0.767 / 0.574 & 0.716 / 0.561 & 0.699 / 0.547 & \textbf{0.790 / 0.691} \\
+8\% & 0.726 / 0.526 & 0.680 / 0.534 & 0.682 / 0.519 & \textbf{0.753 / 0.617} \\
+15\% & 0.626 / 0.491 & 0.650 / 0.529 & 0.636 / 0.507 & \textbf{0.696 / 0.617} \\
+25\% & \textbf{0.615} / 0.447 & 0.593 / 0.449 & 0.560 / \textbf{0.454} & 0.606 / 0.419 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -297,15 +297,15 @@ Because cited CRS studies evaluate on distinct e-commerce or movie datasets (e.g
 \toprule
 \textbf{Work} & \textbf{Domain / Setting} & \textbf{Query Policy} & \textbf{Cold-Start \& Training} & \textbf{Key Finding vs.\ EduAL-KG} \\
 \midrule
-CRM~\cite{sun2018conversational} & E-commerce (slot-value) & Deep RL policy & Requires warm interaction logs for RL training & Demonstrates conversational questioning beats static filtering; EduAL-KG achieves $+121.1\%$ NDCG@5 vs.\ passive with \emph{zero} training logs. \\
+CRM~\cite{sun2018conversational} & E-commerce (slot-value) & Deep RL policy & Requires warm interaction logs for RL training & Demonstrates conversational questioning beats static filtering; EduAL-KG achieves $+120.9\%$ NDCG@5 vs.\ passive with \emph{zero} training logs. \\
 \addlinespace[2pt]
 EAR / CPR~\cite{lei2020estimation,lei2020interactive} & Yelp / LastFM (KG) & RL + KG path reasoning & Requires historical user-item graph & Confirms KG structure aids multi-turn querying; EduAL-KG replaces generic KG hops with prerequisite-DAG soft propagation and exact EIG. \\
 \addlinespace[2pt]
 QSBPS~\cite{zou2019learning} & Product search & Sequential Bayesian entropy & Zero-training Bayesian inference & Direct theoretical predecessor of our exact EIG criterion; EduAL-KG extends it to educational DAG dependencies and tests $0$--$25\%$ noise. \\
 \addlinespace[2pt]
-Zero-Shot LLM~\cite{he2023large} & Movie / generic CRS & Prompted heuristic & Works zero-shot; no formal stopping or EIG & Modeled by our \textbf{Greedy LLM Heuristic} proxy: AL-EIG improves NDCG@5 ($+0.0483$, $p=0.026$), with smaller non-significant edges on MRR and Hit@1. \\
+Zero-Shot LLM~\cite{he2023large} & Movie / generic CRS & Prompted heuristic & Works zero-shot; no formal stopping or EIG & Modeled by our \textbf{Greedy LLM Heuristic} proxy: AL-EIG shows a modest advantage on NDCG@5 ($+0.0480$, uncorrected $p=0.021$), with non-significant edges on MRR and Hit@1. \\
 \addlinespace[2pt]
-\textbf{EduAL-KG (Ours)} & \textbf{MOOCs (EduPath-KG)} & \textbf{Exact EIG + DAG Prop.} & \textbf{100\% cold-start, zero training needed} & \textbf{NDCG@5: $0.3456\to0.7642$; MRR: $0.2784\to0.6443$; strict Hit@1: $0.120\to0.467$; leads up to $15\%$ noise.} \\
+\textbf{EduAL-KG (Ours)} & \textbf{MOOCs (EduPath-KG)} & \textbf{Exact EIG + DAG Prop.} & \textbf{100\% cold-start, zero training needed} & \textbf{NDCG@5: $0.3456\to0.7635$; MRR: $0.2784\to0.6556$; strict Hit@1: $0.120\to0.493$; leads up to $15\%$ noise.} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -313,7 +313,7 @@ Zero-Shot LLM~\cite{he2023large} & Movie / generic CRS & Prompted heuristic & Wo
 Two key insights emerge from this comparison:
 \begin{enumerate}
     \item \textbf{Zero-Training Adaptability:} Unlike RL-based CRSs (CRM~\cite{sun2018conversational}, EAR~\cite{lei2020estimation}, CPR~\cite{lei2020interactive}), which require abundant interaction logs to learn a question policy, exact EIG over a Boltzmann posterior operates from turn $t=0$ with \emph{zero historical user data}.
-    \item \textbf{Sensitivity to Over-Regularization and Extreme Noise:} Our comparison between AL-EIG and AL-PEIG ($\lambda=0.32$) shows that injecting strong domain-agnostic risk bonuses early can degrade ranking metrics ($-0.0644$ NDCG@5). Likewise, while AL-EIG dominates realistic noise regimes ($0$--$15\%$), extreme $25\%$ answer inversion can mislead adaptive branching---consistent with theoretical expectations for sequential Bayesian active learning~\cite{zou2019learning,settles2009active}.
+    \item \textbf{Sensitivity to Over-Regularization and Extreme Noise:} Our comparison between AL-EIG and AL-PEIG ($\lambda=0.32$) shows that injecting strong domain-agnostic risk bonuses early can degrade ranking metrics ($-0.0620$ NDCG@5). Likewise, while AL-EIG dominates realistic noise regimes ($0$--$15\%$), extreme $25\%$ answer inversion can mislead adaptive branching---consistent with theoretical expectations for sequential Bayesian active learning~\cite{zou2019learning,settles2009active}.
 \end{enumerate}
 
 \section{Implementation}
@@ -353,7 +353,7 @@ Figs.~\ref{fig:ui_live}--\ref{fig:ui_eval} illustrate the three primary views of
 \section{Conclusion and Perspectives}
 \label{sec:conclusion}
 \subsection{Conclusion}
-Focusing strictly on \textbf{RQ2}, this article demonstrated that proactive pedagogical querying via exact Expected Information Gain (\textbf{AL-EIG}) substantially resolves complete cold-start degradation relative to passive and random baselines. Under $5\%$ self-report noise and empty interaction history, \textbf{AL-EIG} boosts \textbf{NDCG@5 by $+121.1\%$}, \textbf{NDCG@10 by $+98.6\%$}, \textbf{MRR by $+131.4\%$}, and strict \textbf{Hit@1 from $12.0\%$ to $46.7\%$}, reaching $92.4\%$ of oracle optimal utility. Relative to strong active baselines, gains are targeted rather than uniform: \textbf{AL-EIG} significantly outperforms static onboarding on strict Hit@1 ($p=0.0092$) and Utility Ratio ($p=0.0020$) while matching NDCG@5 (static holds higher Hit@5), and significantly outperforms the greedy LLM heuristic on NDCG@5 ($p=0.0260$). Across realistic self-report noise levels up to $15\%$, \textbf{AL-EIG} remains the strongest policy on NDCG@5, MRR, and Hit@1.
+Focusing strictly on \textbf{RQ2}, this article demonstrated that proactive pedagogical querying via exact Expected Information Gain (\textbf{AL-EIG}) substantially resolves complete cold-start degradation relative to passive and random baselines. Under $5\%$ self-report noise and empty interaction history, \textbf{AL-EIG} boosts \textbf{NDCG@5 by $+120.9\%$}, \textbf{NDCG@10 by $+98.4\%$}, \textbf{MRR by $+135.5\%$}, and strict \textbf{Hit@1 from $12.0\%$ to $49.3\%$}, reaching $92.8\%$ of oracle optimal utility. Relative to strong active baselines, gains are targeted rather than uniform: \textbf{AL-EIG} significantly outperforms static onboarding on strict Hit@1 ($p=0.0023$), MRR ($p=0.0095$), and Utility Ratio ($p=0.0007$) while matching NDCG@5 (static holds higher Hit@5), and shows a modest advantage over the greedy LLM heuristic on NDCG@5 ($+0.0480$, uncorrected $p=0.0210$). Across realistic self-report noise levels up to $15\%$, \textbf{AL-EIG} remains the strongest policy on NDCG@5, MRR, and Hit@1.
 
 \subsection{Limitations and Future Perspectives}
 Three directions motivate future work:
@@ -383,7 +383,7 @@ Table~\ref{tab:hyperparams} summarizes the exact simulation and model parameters
 Catalog size ($M$ courses / $N$ concepts / domains) & $60$ / $42$ / $6$ \\
 Concept DAG depth tiers & $5$ (tiers $0$--$4$, acyclic) \\
 Simulated learners ($N$, main / noise ablation) & $150$ / $100$ \\
-Random seed & $2026$ \\
+Random seed / \texttt{PYTHONHASHSEED} & $2026$ / $0$ \\
 Learner archetypes (novice / inter. / exp.) & $42\%$ / $38\%$ / $20\%$ \\
 Ambiguous domain-omitted opening prompts & $55\%$ \\
 Dialogue query budget ($T$) & $6$ turns \\
@@ -392,7 +392,7 @@ Observation confidence ($\kappa$) / DAG decay ($\rho$) & $0.92$ / $0.78$ \\
 Boltzmann posterior temperature ($\tau$) & $0.14$ \\
 Bootstrap resamples (CIs) & $800$ ($95\%$ CI) \\
 Python / NumPy (\texttt{requirements.txt}) & $3.13.5$ / $2.5.5$ \\
-SciPy / scikit-learn & $1.18.1$ / $1.10.0$ \\
+SciPy / scikit-learn / httpx & $1.18.1$ / $1.10.0$ / $0.29.0$ \\
 \bottomrule
 \end{tabular}
 \end{table}

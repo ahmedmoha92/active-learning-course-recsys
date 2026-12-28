@@ -124,7 +124,7 @@
 - **Stats:** 800-sample bootstrap (95% CI) + paired Wilcoxon signed-rank tests
 
 **Speaker Notes:**
-> To ensure zero data leakage and full reproducibility, we evaluate 150 simulated cold-start learners whose true mastery is sampled topologically along the DAG. Ground-truth utility heavily penalizes missing hard prerequisites. All code, seeds, and JSON outputs are reproducible offline in ~126 seconds.
+> To ensure zero data leakage and full reproducibility, we evaluate 150 simulated cold-start learners whose true mastery is sampled topologically along the DAG. Ground-truth utility heavily penalizes missing hard prerequisites. All code, seeds, and JSON outputs are reproducible offline in ~99 seconds (`PYTHONHASHSEED=0`).
 
 ---
 
@@ -132,16 +132,16 @@
 **Visual:** Embed `article/figures/fig1_rq2_final_metrics.png`  
 **On Slide:**
 - **AL-EIG vs. Passive ($T=0$ → $T=6$, 5% noise):**
-  - `NDCG@5`: `0.3456` → **`0.7642`** (**+121.1%**, $p = 5.1\times 10^{-21}$, $d = 1.205$)
-  - `NDCG@10`: `0.4237` → **`0.8414`** (**+98.6%**)
-  - `MRR`: `0.2784` → **`0.6443`** (**+131.4%**, $p = 2.7\times 10^{-15}$, $d = 0.837$)
-  - Strict `Hit@1`: `0.120` → **`0.467`** · `Hit@3`: `0.313` → **`0.800`**
-  - `Utility Ratio`: `0.656` → **`0.924`** (**+0.2688**, $p = 4.9\times 10^{-19}$)
-- **Vs. Greedy LLM:** significant on `NDCG@5` (`+0.0483`, `p=0.026`); smaller non-significant edges on `MRR`/`Hit@1`
-- **Vs. Static Onboarding:** matches `NDCG@5` (`p=0.822`; Static higher `Hit@5`), significantly better on strict **`Hit@1`** (`+14.0 pp`, `p=0.009`) and **`U-Ratio`** (`+0.0342`, `p=0.002`)
+  - `NDCG@5`: `0.3456` → **`0.7635`** (**+120.9%**, $p = 5.4\times 10^{-21}$, $d = 1.201$)
+  - `NDCG@10`: `0.4237` → **`0.8406`** (**+98.4%**)
+  - `MRR`: `0.2784` → **`0.6556`** (**+135.5%**, $p = 8.3\times 10^{-16}$, $d = 0.863$)
+  - Strict `Hit@1`: `0.120` → **`0.493`** · `Hit@3`: `0.313` → **`0.780`**
+  - `Utility Ratio`: `0.656` → **`0.928`** (**+0.2726**, $p = 3.6\times 10^{-19}$)
+- **Vs. Greedy LLM:** modest advantage on `NDCG@5` (`+0.0480`, uncorrected `p=0.021`); non-significant edges on `MRR`/`Hit@1`
+- **Vs. Static Onboarding:** matches `NDCG@5` (`p=0.876`; Static higher `Hit@5`), significantly better on strict **`Hit@1`** (`+16.7 pp`, `p=0.002`), **`MRR`** (`+0.1018`, `p=0.010`), and **`U-Ratio`** (`+0.0381`, `p=0.001`)
 
 **Speaker Notes:**
-> This is our core RQ2 result. Just 6 active-learning questions more than double NDCG@5 and MRR compared to passive cold-start, reaching 92.4% of the oracle optimal course's utility. Compared to both a hand-crafted Static Onboarding script and a Greedy LLM heuristic, AL-EIG delivers the strongest top-rank precision.
+> This is our core RQ2 result. Just 6 active-learning questions more than double NDCG@5 and MRR compared to passive cold-start, reaching 92.8% of the oracle optimal course's utility. Compared to both a hand-crafted Static Onboarding script and a Greedy LLM heuristic, AL-EIG delivers the strongest top-rank precision.
 
 ---
 
@@ -153,7 +153,7 @@
 - **Why did AL-PEIG ($\lambda=0.32$) underperform?**
   - Raw $\Delta\mathrm{Risk}$ rivals $\mathrm{EIG}$ in magnitude
   - Over-weighting risk early probes **concepts before disambiguating the domain**
-  - Costs `−0.0644` NDCG@5 ($p=0.014$) and `−0.0777` MRR ($p=0.017$)
+  - Costs `−0.0620` NDCG@5 ($p=0.023$) and `−0.0886` MRR ($p=0.010$)
 
 **Speaker Notes:**
 > Looking turn by turn, proactive querying delivers massive gains right away. One very interesting negative finding is that AL-PEIG with $\lambda = 0.32$ actually hurt ranking quality compared to pure AL-EIG — because a heavy risk bonus distracts the agent into probing prerequisite skills before it even knows which domain the learner wants.
@@ -164,9 +164,9 @@
 **Visual:** Embed `article/figures/fig3_rq2_noise_robustness.png`  
 **On Slide:**
 - Symmetric slip/guess noise $\eta \in \{0\%, 5\%, 8\%, 15\%, 25\%\}$ ($N=100, T=6$):
-  - **0% noise (clean):** AL-EIG **`0.813` NDCG@5 / `0.697` MRR / `0.520` Hit@1**
-  - **15% noise (moderate):** AL-EIG **`0.693` NDCG@5 / `0.606` MRR** (`+0.067` NDCG@5 over Static)
-  - **25% noise (extreme):** Static slightly edges NDCG@5 (`0.615` vs `0.608`, both `Hit@1 = 0.220`)
+  - **0% noise (clean):** AL-EIG **`0.810` NDCG@5 / `0.707` MRR / `0.540` Hit@1**
+  - **15% noise (moderate):** AL-EIG **`0.696` NDCG@5 / `0.617` MRR** (`+0.071` NDCG@5 over Static)
+  - **25% noise (extreme):** Static slightly edges NDCG@5 (`0.615` vs `0.606`, both `Hit@1 = 0.220`)
 - **Takeaway:** AL-EIG is the strongest policy across realistic noise regimes (0–15%).
 
 **Speaker Notes:**
@@ -190,7 +190,7 @@
 
 ## Slide 12 — Conclusion, Limitations & Perspectives (`9:25–10:00`)
 **On Slide:**
-- **RQ2 Answer:** Exact EIG active learning (`AL-EIG`) more than doubles cold-start ranking quality vs. passive (`NDCG@5: +121.1%`, `MRR: +131.4%`, strict `Hit@1: 12.0% → 46.7%`, `U-Ratio: 92.4%`) and leads up to **15%** self-report noise.
+- **RQ2 Answer:** Exact EIG active learning (`AL-EIG`) more than doubles cold-start ranking quality vs. passive (`NDCG@5: +120.9%`, `MRR: +135.5%`, strict `Hit@1: 12.0% → 49.3%`, `U-Ratio: 92.8%`) and leads up to **15%** self-report noise.
 - **Limitations:**
   - Simulated catalog (60 courses) vs. full MOOC scale
   - Symmetric noise model (real learners show overconfidence bias)

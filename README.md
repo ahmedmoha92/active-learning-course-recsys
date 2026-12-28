@@ -19,6 +19,7 @@ This repository contains the RQ2-focused deliverable for the Recommender Systems
 ### 1. Install Pinned Dependencies & Run the RQ2 Benchmark
 ```powershell
 pip install -r backend\requirements.txt
+$env:PYTHONHASHSEED="0"
 backend\.venv\Scripts\python.exe backend\experiments\run_benchmark.py
 backend\.venv\Scripts\python.exe backend\experiments\generate_figures.py
 ```
