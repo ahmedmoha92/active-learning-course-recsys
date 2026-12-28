@@ -215,8 +215,8 @@ def eval_ranking(
     best_pos = int(np.where(ranking == learner.best_course_idx)[0][0]) + 1
     mrr = 1.0 / best_pos
 
-    # Binary hits for top-1 optimal course (and top-3 set hit@5)
-    hit1 = 1.0 if ranking[0] in learner.top3_true else 0.0
+    # Binary hits for the single optimal (rank-1 true) course: guarantees Hit@1 <= Hit@3 <= Hit@5 and Hit@1 <= MRR
+    hit1 = 1.0 if ranking[0] == learner.best_course_idx else 0.0
     hit3 = 1.0 if learner.best_course_idx in ranking[:3] else 0.0
     hit5 = 1.0 if learner.best_course_idx in ranking[:5] else 0.0
 

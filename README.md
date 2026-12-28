@@ -4,8 +4,6 @@
 
 **Research Question (RQ2):** *How strongly does proactive pedagogical querying improve ranking metrics (NDCG@5, NDCG@10, MRR, Hit@K, utility ratio) when interaction history is completely empty, and how robust is it to learner self-report noise?*
 
-> **Backup Notice:** The earlier multi-RQ version covering RQ1, RQ2, and RQ3 is preserved untouched in [`backup_all_rqs/`](backup_all_rqs/).
-
 This repository contains the RQ2-focused deliverable for the Recommender Systems module:
 
 1. **Research Article (`article/main.pdf` & `article/main.tex`)** — Publication-ready two-column IEEE academic paper strictly focused on **RQ2**, including verified citations, mathematical formulation, reproducible experimental tables, paired Wilcoxon significance tests against `AL-EIG`, self-report noise robustness ablation (`0%–25%`), and vector figures.
@@ -18,8 +16,9 @@ This repository contains the RQ2-focused deliverable for the Recommender Systems
 
 ## Quick Start
 
-### 1. Run the RQ2 Benchmark & Regenerate Figures
+### 1. Install Pinned Dependencies & Run the RQ2 Benchmark
 ```powershell
+pip install -r backend\requirements.txt
 backend\.venv\Scripts\python.exe backend\experiments\run_benchmark.py
 backend\.venv\Scripts\python.exe backend\experiments\generate_figures.py
 ```
@@ -53,9 +52,9 @@ pdflatex main.tex
 ## Repository Layout
 ```text
 rsProject/
-├── backup_all_rqs/                   # Preserved backup of the original RQ1/RQ2/RQ3 work
 ├── backend/
 │   ├── api.py                        # FastAPI REST server
+│   ├── requirements.txt              # Pinned Python versions for reproducibility
 │   ├── data/
 │   │   ├── catalog.json              # 60 courses, 42 concepts, 6 domains, DAG
 │   │   └── learner_personas.json     # 6 quick-start cold-start personas

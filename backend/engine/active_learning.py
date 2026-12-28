@@ -197,7 +197,7 @@ class ActiveLearningSelector:
                   "linear_algebra", "probability_stats", "ml_fundamentals", "docker", "backend_apis"]:
             relevant_concepts.setdefault(k, 0.05)
 
-        for cid, _ in sorted(relevant_concepts.items(), key=lambda x: -x[1]):
+        for cid, _ in sorted(relevant_concepts.items(), key=lambda x: (-round(x[1], 12), x[0])):
             qid = f"concept:{cid}"
             if qid in state.asked_queries:
                 continue
@@ -333,7 +333,7 @@ class ActiveLearningSelector:
             for idx in top3:
                 for k in self.catalog.courses[int(idx)]["prereq_concepts"]:
                     freq[k] = freq.get(k, 0) + 1
-            for k, _ in sorted(freq.items(), key=lambda x: -x[1]):
+            for k, _ in sorted(freq.items(), key=lambda x: (-x[1], x[0])):
                 qid = f"concept:{k}"
                 if qid in cand_map:
                     return cand_map[qid], "greedy_top_course_prereq", cands
@@ -349,7 +349,7 @@ class ActiveLearningSelector:
             return None, "no_candidates_remaining", []
 
         if policy == "al_eig":
-            ranked = sorted(scored, key=lambda x: x.eig, reverse=True)
+            ranked = sorted(scored, key=lambda x: (-round(x.eig, 12), x.qid))
             chosen = ranked[0]
             if enforce_stopping and turn >= 2 and chosen.eig < self.min_eig_threshold:
                 return None, "diminishing_information_gain", ranked
