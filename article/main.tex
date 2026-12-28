@@ -366,11 +366,12 @@ Three directions motivate future work:
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
+\makeatletter\setlength{\@fptop}{0pt}\makeatother
 \appendix[Reproducibility and Catalog Summary]
 \label{app:repro}
 Table~\ref{tab:hyperparams} summarizes the exact simulation and model parameters used to generate every metric and figure in this paper.
 
-\begin{table}[h]
+\begin{table}[!t]
 \centering
 \caption{EduPath-KG Benchmark and EduAL-KG Hyperparameters}
 \label{tab:hyperparams}
