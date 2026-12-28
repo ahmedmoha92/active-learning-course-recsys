@@ -51,7 +51,7 @@
 \maketitle
 
 \begin{abstract}
-New learners entering digital education platforms face a severe \emph{complete cold-start} problem: with zero historical enrollments or quiz logs, static collaborative recommenders cannot infer latent knowledge states, prerequisite gaps, or learning constraints. Meanwhile, standalone Large Language Model (LLM) assistants engage in fluent dialogue but lack formal criteria governing \emph{which} missing attribute maximizes recommendation quality. This article addresses \textbf{RQ2}: \emph{how strongly does proactive pedagogical querying improve ranking metrics (NDCG@5, NDCG@10, MRR, Hit@K, and utility ratio) when interaction history is completely empty, and how robust is it to learner self-report noise?} We present \textbf{EduAL-KG}, a closed-loop conversational recommender combining clause-aware intent extraction, soft prerequisite-DAG belief propagation, Boltzmann posterior scoring, and exact Expected Information Gain (\textbf{AL-EIG}) query selection. Across a reproducible cold-start benchmark modeled on MOOCCubeX concept-prerequisite topology and ITM-Rec multi-criteria attributes ($60$ courses, $42$ concepts, $6$ domains, $N=150$ simulated learners with $5\%$ self-report noise), \textbf{AL-EIG} elevates \textbf{NDCG@5} from $0.3456$ (passive) to $\mathbf{0.7635}$ ($+0.4179$, $+120.9\%$, Wilcoxon $p=5.4\times 10^{-21}$, Cohen's $d=1.201$), \textbf{NDCG@10} from $0.4237$ to $\mathbf{0.8406}$ ($+98.4\%$), \textbf{MRR} from $0.2784$ to $\mathbf{0.6556}$ ($+135.5\%$), strict \textbf{Hit@1} from $0.120$ to $\mathbf{0.493}$ ($+37.3$ pp, $p=2.2\times 10^{-11}$), and \textbf{Oracle Utility Ratio} from $0.656$ to $\mathbf{0.928}$. Compared with a strong hand-crafted static onboarding script, \textbf{AL-EIG} matches NDCG@5 ($p=0.876$; static attains higher Hit@5) while achieving statistically significant gains on strict \textbf{Hit@1} ($+16.7$ pp, $p=0.0023$), \textbf{MRR} ($+0.1018$, $p=0.0095$), and \textbf{Utility Ratio} ($+0.0381$, $p=0.0007$). Compared with a greedy LLM heuristic, \textbf{AL-EIG} shows a modest advantage on NDCG@5 ($+0.0480$, uncorrected $p=0.0210$), with non-significant differences on MRR, Hit@1, and Utility Ratio. Under a self-report slip/guess noise ablation ($\eta\in\{0\%,5\%,8\%,15\%,25\%\}$), \textbf{AL-EIG} leads across $0$--$15\%$ noise ($\mathrm{NDCG@5}=0.8101$ at $0\%$ and $0.6964$ at $15\%$). Finally, we describe an interactive full-stack web implementation (\texttt{FastAPI} + \texttt{React/TypeScript}) exposing live entropy telemetry, candidate EIG rankings, and DAG mastery propagation.
+New learners entering digital education platforms face a severe \emph{complete cold-start} problem: with zero historical enrollments or quiz logs, static collaborative recommenders cannot infer latent knowledge states, prerequisite gaps, or learning constraints. Meanwhile, standalone Large Language Model (LLM) assistants engage in fluent dialogue but lack formal criteria governing \emph{which} missing attribute maximizes recommendation quality. This article addresses \textbf{RQ2}: \emph{how strongly does proactive pedagogical querying improve ranking metrics when interaction history is completely empty, and how robust is it to learner self-report noise?} We present \textbf{EduAL-KG}, a closed-loop conversational recommender combining clause-aware intent extraction, soft prerequisite-DAG belief propagation, Boltzmann posterior scoring, and exact Expected Information Gain (\textbf{AL-EIG}) query selection. Evaluated on a reproducible cold-start benchmark modeled on MOOCCubeX concept-prerequisite topology and ITM-Rec attributes, \textbf{AL-EIG} substantially outperforms passive and random baselines across NDCG, MRR, strict Hit@1, and Oracle Utility Ratio, while delivering targeted top-rank advantages over stronger static and greedy LLM baselines. Under self-report slip/guess noise, \textbf{AL-EIG} remains the strongest policy across realistic noise regimes ($0$--$15\%$). Finally, we present a fully local interactive web prototype exposing live entropy telemetry, candidate EIG rankings, and prerequisite-DAG mastery propagation.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -220,12 +220,12 @@ AL-PEIG ($\lambda=0.32$) & 0.7015 [0.6591, 0.7444] & 0.7939 & 0.5670 & 0.373 & 0
 
 Against informed active baselines, the advantage of \textbf{AL-EIG} is concentrated on \emph{specific} top-rank metrics rather than uniformly significant across every metric. Compared with \textbf{Static Onboarding}---which matches AL-EIG on NDCG@5 ($\Delta=+0.0007$, $p=0.876$) and achieves higher Hit@5 ($0.893$ vs.\ $0.860$)---\textbf{AL-EIG} delivers statistically significant gains on strict \textbf{Hit@1} ($+16.7$ pp, Wilcoxon $p=0.0023$), \textbf{MRR} ($+0.1018$, $p=0.0095$), and \textbf{Oracle Utility Ratio} ($+0.0381$, $p=0.0007$). Compared with \textbf{Greedy LLM Heuristic}, \textbf{AL-EIG} shows a modest advantage on \textbf{NDCG@5} ($+0.0480$, uncorrected $p=0.0210$, which may not survive multiple-comparison correction), while differences on MRR ($+0.0681$, $p=0.0927$), Hit@1 ($+7.3$ pp, $p=0.1658$), and U-Ratio ($+0.0155$, $p=0.1136$) are positive but not statistically significant at $N=150$. Table~\ref{tab:sig} reports all paired Wilcoxon tests.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Paired Wilcoxon Signed-Rank Tests: AL-EIG vs.\ Each Baseline ($N=150$, $T=6$, $\eta=5\%$)}
 \label{tab:sig}
-\setlength{\tabcolsep}{3.1pt}
-\scriptsize
+\setlength{\tabcolsep}{7pt}
+\footnotesize
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 \textbf{Baseline} & \textbf{$\Delta$ NDCG@5 ($p$)} & \textbf{$\Delta$ MRR ($p$)} & \textbf{$\Delta$ Hit@1 ($p$)} & \textbf{$\Delta$ U-Ratio ($p$)} \\
@@ -238,7 +238,7 @@ AL-PEIG & $+0.0620$ ($0.023$) & $+0.0886$ ($0.010$)$^*$ & $+0.1200$ ($0.013$) & 
 \bottomrule
 \multicolumn{5}{@{}l}{\scriptsize $^*$Statistically significant at $p<0.01$ (paired Wilcoxon signed-rank test).}
 \end{tabular}
-\end{table}
+\end{table*}
 
 \subsection{Ranking Quality Progression Over Query Budget}
 Fig.~\ref{fig:curves} traces NDCG@5 and MRR from $t=0$ to $t=6$. Proactive querying yields its largest jump on the first turns, sharply separating informed active policies from passive and random baselines. Notably, \textbf{AL-EIG} maintains the highest MRR across the later budget while avoiding the over-weighting of prerequisite risk in \textbf{AL-PEIG} ($\lambda=0.32$), which delays early domain disambiguation and costs $-0.0620$ NDCG@5 ($p=0.023$) and $-0.0886$ MRR ($p=0.010$).
@@ -368,7 +368,7 @@ Three directions motivate future work:
 
 \appendix[Reproducibility and Catalog Summary]
 \label{app:repro}
-Table~\ref{tab:hyperparams} summarizes the exact simulation and model parameters used to generate every metric and figure in this paper via \texttt{backend/experiments/run\_benchmark.py} and \texttt{generate\_figures.py}.
+Table~\ref{tab:hyperparams} summarizes the exact simulation and model parameters used to generate every metric and figure in this paper.
 
 \begin{table}[h]
 \centering
