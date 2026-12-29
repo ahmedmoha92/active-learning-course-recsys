@@ -218,36 +218,36 @@ def build_deck():
     add_rect(s1, Inches(10.15), Inches(0), Inches(0.05), SLIDE_H, fill=TEAL, line=None)
 
     # Kicker badge
-    add_rect(s1, Inches(0.90), Inches(1.30), Inches(4.05), Inches(0.42), fill=RGBColor(0x1D, 0x4E, 0xD8), line=None, radius=True)
-    add_text(s1, Inches(0.90), Inches(1.30), Inches(4.05), Inches(0.42), "RECOMMENDER SYSTEMS MODULE  ·  RQ2 FOCUS", size=11, color=WHITE, bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_rect(s1, Inches(0.90), Inches(1.05), Inches(4.20), Inches(0.42), fill=RGBColor(0x1D, 0x4E, 0xD8), line=None, radius=True)
+    add_text(s1, Inches(0.90), Inches(1.05), Inches(4.20), Inches(0.42), "RECOMMENDER SYSTEMS  ·  RQ2 FOCUS", size=11, color=WHITE, bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
 
     add_text(
-        s1, Inches(0.90), Inches(1.98), Inches(8.8), Inches(2.05),
+        s1, Inches(0.90), Inches(1.78), Inches(8.6), Inches(2.15),
         "Proactive Pedagogical Querying\nfor Cold-Start Educational\nRecommendation",
-        size=42, color=WHITE, bold=True, line_spacing=1.10, font_name=FONT_HEAD
+        size=38, color=WHITE, bold=True, line_spacing=1.18, font_name=FONT_HEAD
     )
     add_text(
-        s1, Inches(0.90), Inches(4.25), Inches(8.5), Inches(0.75),
-        "Ranking Quality and Robustness to Learner Self-Report Noise (EduAL-KG)",
-        size=20, color=RGBColor(0x93, 0xC5, 0xFD), bold=False
+        s1, Inches(0.90), Inches(4.28), Inches(8.4), Inches(0.65),
+        "Ranking Quality & Robustness to Self-Report Noise  ·  EduAL-KG",
+        size=18, color=RGBColor(0x93, 0xC5, 0xFD), bold=False
     )
 
-    add_rect(s1, Inches(0.90), Inches(5.28), Inches(2.2), Inches(0.045), fill=TEAL, line=None)
-    add_text(s1, Inches(0.90), Inches(5.52), Inches(8.5), Inches(0.40), "Mohati Ahmed   &   En-naqadi Anas", size=18, color=WHITE, bold=True)
-    add_text(s1, Inches(0.90), Inches(5.96), Inches(8.5), Inches(0.36), "Cadi Ayyad University, Marrakech, Morocco", size=14, color=RGBColor(0xCB, 0xD5, 0xE1))
-    add_text(s1, Inches(0.90), Inches(6.42), Inches(8.5), Inches(0.34), "github.com/ahmedmoha92/active-learning-course-recsys", size=12, color=RGBColor(0x94, 0xA3, 0xB8), font_name="Consolas")
+    add_rect(s1, Inches(0.90), Inches(5.12), Inches(2.0), Inches(0.045), fill=TEAL, line=None)
+    add_text(s1, Inches(0.90), Inches(5.40), Inches(8.5), Inches(0.42), "Mohati Ahmed   &   En-naqadi Anas", size=18, color=WHITE, bold=True)
+    add_text(s1, Inches(0.90), Inches(5.88), Inches(8.5), Inches(0.36), "Cadi Ayyad University, Marrakech, Morocco", size=14, color=RGBColor(0xCB, 0xD5, 0xE1))
+    add_text(s1, Inches(0.90), Inches(6.36), Inches(8.5), Inches(0.34), "github.com/ahmedmoha92/active-learning-course-recsys", size=12, color=RGBColor(0x94, 0xA3, 0xB8), font_name="Consolas")
 
     # Right column headline KPI preview
     kpis = [
         ("+120.9%", "NDCG@5 vs. Passive", TEAL),
         ("+135.5%", "MRR vs. Passive", RGBColor(0x60, 0xA5, 0xFA)),
-        ("49.3%", "Strict Hit@1 (from 12.0%)", RGBColor(0x34, 0xD3, 0x99)),
+        ("49.3%", "Strict Hit@1 (from 12%)", RGBColor(0x34, 0xD3, 0x99)),
         ("0–15%", "Noise Range AL-EIG Leads", RGBColor(0x93, 0xC5, 0xFD)),
     ]
     for i, (val, lbl, col) in enumerate(kpis):
-        yy = Inches(1.50 + i * 1.18)
-        add_text(s1, Inches(10.55), yy, Inches(2.4), Inches(0.55), val, size=30, color=col, bold=True)
-        add_text(s1, Inches(10.55), yy + Inches(0.54), Inches(2.4), Inches(0.34), lbl, size=12, color=RGBColor(0xCB, 0xD5, 0xE1))
+        yy = Inches(1.25 + i * 1.32)
+        add_text(s1, Inches(10.55), yy, Inches(2.4), Inches(0.58), val, size=32, color=col, bold=True)
+        add_text(s1, Inches(10.55), yy + Inches(0.58), Inches(2.4), Inches(0.34), lbl, size=12, color=RGBColor(0xCB, 0xD5, 0xE1))
 
     set_notes(s1, "Good morning/afternoon everyone. I'm Mohati Ahmed, presenting with En-naqadi Anas. Our project, EduAL-KG, studies how proactive active-learning questioning solves the complete cold-start problem in educational course recommendation — strictly focused on RQ2: ranking quality and robustness to learner self-report noise.")
 
@@ -257,30 +257,30 @@ def build_deck():
     s2 = prs.slides.add_slide(blank)
     add_chrome(s2, "Context & The Complete Cold-Start Problem", "Motivation", 2, TOTAL, "Mohati Ahmed", "0:30–1:20")
 
-    add_rect(s2, Inches(0.65), Inches(1.55), Inches(7.15), Inches(2.35), fill=CARD, line=BORDER, radius=True)
-    add_text(s2, Inches(0.95), Inches(1.75), Inches(6.6), Inches(0.38), "Why Educational Recommendation Is Different", size=18, color=NAVY, bold=True)
-    add_bullets(s2, Inches(0.95), Inches(2.22), Inches(6.55), Inches(1.55), [
-        ("Curriculum navigation, not scarcity:", "The bottleneck on MOOC platforms is matching a learner's actual level, not finding courses."),
-        ("Strict prerequisite chains:", "Unlike movies or shopping, recommending Spark or LLM Alignment without SQL/Python causes drop-out."),
-        ("Complete cold-start:", "New learners arrive with zero enrollments, zero clicks, and zero quiz history."),
-    ], size=15, space_after=10)
+    add_rect(s2, Inches(0.65), Inches(1.55), Inches(7.15), Inches(2.45), fill=CARD, line=BORDER, radius=True)
+    add_text(s2, Inches(0.95), Inches(1.78), Inches(6.6), Inches(0.40), "Why Education Is Different", size=19, color=NAVY, bold=True)
+    add_bullets(s2, Inches(0.95), Inches(2.30), Inches(6.55), Inches(1.50), [
+        ("Navigation, not scarcity:", "Match learner level, not popularity."),
+        ("Strict prerequisites:", "Missing SQL/Python causes drop-out."),
+        ("Complete cold-start:", "Zero enrollments, clicks, or quiz logs."),
+    ], size=16, space_after=14, line_spacing=1.22)
 
     # Opening prompt quote card
-    add_rect(s2, Inches(0.65), Inches(4.15), Inches(7.15), Inches(1.45), fill=BLUE_LIGHT, line=BLUE_BORDER, radius=True)
-    add_text(s2, Inches(0.95), Inches(4.32), Inches(6.6), Inches(0.30), "TYPICAL AMBIGUOUS COLD-START PROMPT", size=10, color=BLUE, bold=True)
-    add_text(s2, Inches(0.95), Inches(4.68), Inches(6.55), Inches(0.72), "“I want to learn data engineering; I know basic Python, but no SQL.”", size=20, color=NAVY, italic=True, bold=True)
+    add_rect(s2, Inches(0.65), Inches(4.28), Inches(7.15), Inches(1.40), fill=BLUE_LIGHT, line=BLUE_BORDER, radius=True)
+    add_text(s2, Inches(0.95), Inches(4.46), Inches(6.6), Inches(0.28), "TYPICAL COLD-START PROMPT", size=10, color=BLUE, bold=True)
+    add_text(s2, Inches(0.95), Inches(4.82), Inches(6.55), Inches(0.68), "“I want to learn data engineering;\nI know basic Python, but no SQL.”", size=19, color=NAVY, italic=True, bold=True, line_spacing=1.22)
 
     # Right column: two failing paradigms
     add_rect(s2, Inches(8.15), Inches(1.55), Inches(4.53), Inches(2.05), fill=RED_SOFT, line=RGBColor(0xFE, 0xCA, 0xCA), radius=True)
-    add_text(s2, Inches(8.45), Inches(1.75), Inches(4.0), Inches(0.36), "✗  Passive RecSys (CF / MF)", size=17, color=RED, bold=True)
-    add_text(s2, Inches(8.45), Inches(2.22), Inches(3.95), Inches(1.15), "Relies solely on sparse initial text. Cannot probe missing domain goals, prerequisite mastery, or schedule constraints — guesses blindly.", size=14, color=NAVY_SOFT, line_spacing=1.25)
+    add_text(s2, Inches(8.45), Inches(1.80), Inches(4.0), Inches(0.38), "✗  Passive RecSys", size=18, color=RED, bold=True)
+    add_text(s2, Inches(8.45), Inches(2.32), Inches(3.95), Inches(1.00), "Guesses blindly from sparse text.\nCannot probe missing goals or skills.", size=15, color=NAVY_SOFT, line_spacing=1.35)
 
-    add_rect(s2, Inches(8.15), Inches(3.85), Inches(4.53), Inches(2.05), fill=AMBER_LIGHT, line=RGBColor(0xFD, 0xE6, 0x8A), radius=True)
-    add_text(s2, Inches(8.45), Inches(4.05), Inches(4.0), Inches(0.36), "⚠  Zero-Shot LLM Assistants", size=17, color=AMBER, bold=True)
-    add_text(s2, Inches(8.45), Inches(4.52), Inches(3.95), Inches(1.15), "Engage in fluent dialogue, but lack a formal mathematical criterion governing which missing attribute maximizes recommendation quality.", size=14, color=NAVY_SOFT, line_spacing=1.25)
+    add_rect(s2, Inches(8.15), Inches(3.90), Inches(4.53), Inches(2.05), fill=AMBER_LIGHT, line=RGBColor(0xFD, 0xE6, 0x8A), radius=True)
+    add_text(s2, Inches(8.45), Inches(4.15), Inches(4.0), Inches(0.38), "⚠  Zero-Shot LLMs", size=18, color=AMBER, bold=True)
+    add_text(s2, Inches(8.45), Inches(4.67), Inches(3.95), Inches(1.00), "Fluent dialogue, but no formal criterion\nfor which question helps most.", size=15, color=NAVY_SOFT, line_spacing=1.35)
 
-    add_rect(s2, Inches(0.65), Inches(5.88), Inches(7.15), Inches(0.82), fill=TEAL_LIGHT, line=RGBColor(0x99, 0xF6, 0xE4), radius=True)
-    add_text(s2, Inches(0.95), Inches(5.98), Inches(6.6), Inches(0.62), "✓  Goal: Separate fluent language from deterministic, information-theoretic querying.", size=15, color=TEAL, bold=True, valign=MSO_ANCHOR.MIDDLE)
+    add_rect(s2, Inches(0.65), Inches(5.96), Inches(7.15), Inches(0.76), fill=TEAL_LIGHT, line=RGBColor(0x99, 0xF6, 0xE4), radius=True)
+    add_text(s2, Inches(0.95), Inches(6.02), Inches(6.6), Inches(0.64), "✓  Goal: Separate language from information-theoretic querying.", size=15, color=TEAL, bold=True, valign=MSO_ANCHOR.MIDDLE)
 
     set_notes(s2, "On MOOC platforms, the problem isn't finding courses — it's picking the right one for a learner's actual level. Unlike movies, education has hard prerequisite chains. When a new learner arrives with zero history and a vague prompt, passive recommenders guess blindly, while standalone LLMs ask heuristic questions with no mathematical guarantee that the question actually reduces uncertainty.")
 
@@ -290,30 +290,30 @@ def build_deck():
     s3 = prs.slides.add_slide(blank)
     add_chrome(s3, "Research Question (RQ2) & Contributions", "Scope & Objectives", 3, TOTAL, "Mohati Ahmed", "1:20–2:00")
 
-    add_rect(s3, Inches(0.65), Inches(1.55), Inches(12.03), Inches(1.45), fill=NAVY, line=None, radius=True)
-    add_text(s3, Inches(0.95), Inches(1.74), Inches(11.4), Inches(0.30), "RESEARCH QUESTION 2 (RQ2)", size=11, color=RGBColor(0x93, 0xC5, 0xFD), bold=True)
+    add_rect(s3, Inches(0.65), Inches(1.55), Inches(12.03), Inches(1.48), fill=NAVY, line=None, radius=True)
+    add_text(s3, Inches(0.95), Inches(1.76), Inches(11.4), Inches(0.28), "RESEARCH QUESTION 2 (RQ2)", size=11, color=RGBColor(0x93, 0xC5, 0xFD), bold=True)
     add_text(
-        s3, Inches(0.95), Inches(2.08), Inches(11.4), Inches(0.76),
-        "“How strongly does proactive pedagogical querying improve ranking metrics (NDCG@5, NDCG@10, MRR, Hit@K, Utility Ratio) when interaction history is completely empty, and how robust is it to learner self-report noise?”",
-        size=18, color=WHITE, italic=True, line_spacing=1.22
+        s3, Inches(0.95), Inches(2.12), Inches(11.4), Inches(0.70),
+        "“How much does proactive pedagogical querying improve cold-start ranking quality — and how robust is it to learner self-report noise?”",
+        size=19, color=WHITE, italic=True, line_spacing=1.28
     )
 
     cards = [
-        ("01", "EduAL-KG Loop", "Closed-loop recommender coupling clause-aware intent extraction, prerequisite-DAG belief propagation, and exact EIG query selection.", BLUE),
-        ("02", "Controlled Benchmark", "N = 150 cold-start learners over 60 courses & 42 concepts, comparing 6 query policies with strict Hit@1 and paired Wilcoxon tests.", TEAL),
-        ("03", "Noise Ablation", "Systematic slip/guess self-report noise evaluation across η ∈ {0%, 5%, 8%, 15%, 25%} (N = 100 learners, T = 6 turns).", AMBER),
-        ("04", "Interactive Web App", "100% local FastAPI + React/TypeScript prototype displaying live entropy telemetry, EIG rankings, and DAG mastery beliefs.", NAVY_SOFT),
+        ("01", "EduAL-KG Loop", "Intent parser + prerequisite DAG + exact EIG querying.", BLUE),
+        ("02", "RQ2 Benchmark", "N = 150 learners, 6 policies, strict Hit@1 & Wilcoxon tests.", TEAL),
+        ("03", "Noise Ablation", "Slip/guess noise η ∈ {0%, 5%, 8%, 15%, 25%}.", AMBER),
+        ("04", "Live Web App", "100% local FastAPI + React prototype with telemetry.", NAVY_SOFT),
     ]
     for i, (num, heading, body, col) in enumerate(cards):
         col_i = i % 2
         row_i = i // 2
         cx = Inches(0.65 + col_i * 6.18)
-        cy = Inches(3.32 + row_i * 1.72)
-        add_rect(s3, cx, cy, Inches(5.85), Inches(1.50), fill=CARD, line=BORDER, radius=True)
-        add_rect(s3, cx, cy, Inches(0.10), Inches(1.50), fill=col, line=None)
-        add_text(s3, cx + Inches(0.32), cy + Inches(0.20), Inches(0.8), Inches(0.45), num, size=24, color=col, bold=True)
-        add_text(s3, cx + Inches(0.95), cy + Inches(0.24), Inches(4.65), Inches(0.38), heading, size=18, color=NAVY, bold=True)
-        add_text(s3, cx + Inches(0.32), cy + Inches(0.72), Inches(5.25), Inches(0.65), body, size=13, color=SLATE, line_spacing=1.22)
+        cy = Inches(3.42 + row_i * 1.68)
+        add_rect(s3, cx, cy, Inches(5.85), Inches(1.40), fill=CARD, line=BORDER, radius=True)
+        add_rect(s3, cx, cy, Inches(0.10), Inches(1.40), fill=col, line=None)
+        add_text(s3, cx + Inches(0.32), cy + Inches(0.22), Inches(0.75), Inches(0.42), num, size=24, color=col, bold=True)
+        add_text(s3, cx + Inches(1.00), cy + Inches(0.26), Inches(4.55), Inches(0.38), heading, size=19, color=NAVY, bold=True)
+        add_text(s3, cx + Inches(0.32), cy + Inches(0.78), Inches(5.20), Inches(0.42), body, size=14.5, color=SLATE, line_spacing=1.25)
 
     set_notes(s3, "To evaluate RQ2 cleanly, we hold the underlying hybrid scoring engine constant and vary only two things: the query selection policy and the learner self-report noise rate eta.")
 
@@ -418,30 +418,30 @@ def build_deck():
     add_chrome(s6, "Core Math: Hybrid Score & Exact EIG", "Formulation", 6, TOTAL, "En-naqadi Anas", "3:50–4:50")
 
     eq_cards = [
-        ("1. Hybrid Pedagogical Utility (held fixed across all RQ2 policies)",
-         "U_hyb(c | bₜ)  =  0.30 R  +  0.16 Z  +  0.24 D  +  0.14 A  +  0.12 S  +  0.04 Q",
-         "R: Prerequisite Readiness (blends mean & min prereq mastery) · Z: ZPD Novelty · D: Domain · A: Attributes · S: TF-IDF · Q: Quality",
+        ("1. Hybrid Pedagogical Utility",
+         "U_hyb = 0.30 R + 0.16 Z + 0.24 D + 0.14 A + 0.12 S + 0.04 Q",
+         "Readiness · ZPD Novelty · Domain · Attributes · TF-IDF · Quality  (fixed for all policies)",
          NAVY_SOFT, BLUE),
-        ("2. Boltzmann Posterior & Shannon Entropy  (τ = 0.14)",
-         "Pₜ(c | bₜ)  ∝  exp( U_hyb(c | bₜ) / τ )        H(Pₜ)  =  − ∑ Pₜ(c) log₂ Pₜ(c)",
-         "Converts deterministic course utilities into a soft probability distribution quantifying current recommendation uncertainty.",
+        ("2. Boltzmann Posterior & Entropy  (τ = 0.14)",
+         "Pₜ(c | bₜ) ∝ exp(U_hyb / τ)      H(Pₜ) = − ∑ Pₜ(c) log₂ Pₜ(c)",
+         "Measures uncertainty across all 60 courses from the current belief state",
          NAVY_SOFT, TEAL),
-        ("3. Exact Expected Information Gain  (AL-EIG, Ours)",
-         "EIG(q; bₜ)  =  H(Pₜ)  −  ∑_{y ∈ Y_q}  P(y | bₜ, q) · H( P_{t+1}(· | bₜ ⊕ (q, y)) )",
-         "Vectorized in NumPy: evaluates every candidate query in milliseconds per turn and picks the single highest expected entropy drop.",
+        ("3. Exact Expected Information Gain  (AL-EIG)",
+         "EIG(q) = H(Pₜ) − ∑ P(y | bₜ, q) · H(P_{t+1})",
+         "Vectorized in NumPy — picks the single query maximizing expected entropy drop",
          BLUE, BLUE),
         ("4. Risk-Weighted Variant  (AL-PEIG, λ = 0.32)",
-         "PEIG(q; bₜ)  =  EIG(q; bₜ)  +  λ · ΔRisk(q; bₜ)",
-         "Tests whether adding a prerequisite drop-out risk bonus helps — or distracts early querying away from domain disambiguation.",
+         "PEIG(q) = EIG(q) + λ · ΔRisk(q)",
+         "Tests whether adding a prerequisite drop-out risk bonus helps early querying",
          AMBER, AMBER),
     ]
     for i, (lbl, eq, desc, eq_col, bar_col) in enumerate(eq_cards):
-        yy = Inches(1.48 + i * 1.32)
+        yy = Inches(1.50 + i * 1.33)
         add_rect(s6, Inches(0.65), yy, Inches(12.03), Inches(1.16), fill=CARD, line=BORDER, radius=True)
         add_rect(s6, Inches(0.65), yy, Inches(0.10), Inches(1.16), fill=bar_col, line=None)
-        add_text(s6, Inches(0.95), yy + Inches(0.10), Inches(11.4), Inches(0.28), lbl, size=12, color=MUTED, bold=True)
-        add_text(s6, Inches(0.95), yy + Inches(0.36), Inches(11.4), Inches(0.42), eq, size=19, color=eq_col, bold=True, font_name="Consolas")
-        add_text(s6, Inches(0.95), yy + Inches(0.80), Inches(11.4), Inches(0.28), desc, size=12, color=SLATE)
+        add_text(s6, Inches(0.98), yy + Inches(0.12), Inches(11.3), Inches(0.26), lbl, size=11.5, color=MUTED, bold=True)
+        add_text(s6, Inches(0.98), yy + Inches(0.40), Inches(11.3), Inches(0.38), eq, size=18, color=eq_col, bold=True, font_name="Consolas")
+        add_text(s6, Inches(0.98), yy + Inches(0.82), Inches(11.3), Inches(0.26), desc, size=12, color=SLATE)
 
     set_notes(s6, "Hand-off to En-naqadi Anas. The hybrid score balances prerequisite readiness (blending mean and minimum prerequisite mastery so a single missing bottleneck hurts), ZPD novelty, domain, attributes, and TF-IDF similarity. We convert utilities into a Boltzmann posterior, measure uncertainty with Shannon entropy, and choose the question maximizing exact expected entropy drop.")
 
@@ -464,25 +464,25 @@ def build_deck():
         add_text(s7, sx, Inches(1.75), Inches(2.82), Inches(0.55), big, size=32, color=col, bold=True, align=PP_ALIGN.CENTER)
         add_text(s7, sx, Inches(2.33), Inches(2.82), Inches(0.52), sub, size=12.5, color=SLATE, align=PP_ALIGN.CENTER)
 
-    add_rect(s7, Inches(0.65), Inches(3.25), Inches(5.85), Inches(3.40), fill=CARD, line=BORDER, radius=True)
-    add_text(s7, Inches(0.95), Inches(3.45), Inches(5.2), Inches(0.36), "Learner & Ground-Truth Protocol", size=17, color=NAVY, bold=True)
-    add_bullets(s7, Inches(0.95), Inches(3.92), Inches(5.25), Inches(2.55), [
-        ("Catalog topology:", "Modeled on MOOCCubeX prerequisite DAG & ITM-Rec multi-criteria schemas."),
-        ("Archetypes:", "42% novice · 38% intermediate · 20% experienced."),
-        ("Ambiguous starts:", "55% of opening prompts omit the target domain."),
-        ("Strict Hit@K:", "Hit@1 = 1 iff rank-1 recommended course equals the single true optimal course (Hit@1 ≤ Hit@3 ≤ Hit@5)."),
-        ("Hard prereq penalty:", "Missing prerequisites apply a ×0.45 utility penalty."),
-    ], size=13.5, space_after=8)
+    add_rect(s7, Inches(0.65), Inches(3.28), Inches(5.85), Inches(3.38), fill=CARD, line=BORDER, radius=True)
+    add_text(s7, Inches(0.95), Inches(3.52), Inches(5.2), Inches(0.36), "Learner & Ground Truth", size=18, color=NAVY, bold=True)
+    add_bullets(s7, Inches(0.95), Inches(4.06), Inches(5.25), Inches(2.35), [
+        ("Schemas:", "MOOCCubeX DAG + ITM-Rec attributes."),
+        ("Archetypes:", "42% novice · 38% inter. · 20% exp."),
+        ("Vague starts:", "55% omit the target domain."),
+        ("Strict Hit@1:", "Matches the single optimal course."),
+        ("Missing prereq:", "×0.45 ground-truth penalty."),
+    ], size=15, space_after=13, line_spacing=1.20)
 
-    add_rect(s7, Inches(6.83), Inches(3.25), Inches(5.85), Inches(3.40), fill=CARD, line=BORDER, radius=True)
-    add_text(s7, Inches(7.13), Inches(3.45), Inches(5.2), Inches(0.36), "6 Policies & Reproducibility", size=17, color=NAVY, bold=True)
-    add_bullets(s7, Inches(7.13), Inches(3.92), Inches(5.25), Inches(2.55), [
-        ("Baselines:", "Passive (0 turns), Random, Static Onboarding, Greedy LLM Heuristic."),
-        ("Proposed:", "AL-EIG (λ = 0) and risk-weighted AL-PEIG (λ = 0.32)."),
-        ("Statistics:", "800-sample bootstrap (95% CI) + paired Wilcoxon signed-rank tests."),
-        ("Determinism:", "Pinned requirements.txt (incl. httpx==0.29.0) + PYTHONHASHSEED=0."),
-        ("Runtime:", "100% offline reproducible in ~99 seconds."),
-    ], size=13.5, space_after=8)
+    add_rect(s7, Inches(6.83), Inches(3.28), Inches(5.85), Inches(3.38), fill=CARD, line=BORDER, radius=True)
+    add_text(s7, Inches(7.13), Inches(3.52), Inches(5.2), Inches(0.36), "Policies & Reproducibility", size=18, color=NAVY, bold=True)
+    add_bullets(s7, Inches(7.13), Inches(4.06), Inches(5.25), Inches(2.35), [
+        ("Baselines:", "Passive · Random · Static · Greedy LLM."),
+        ("Ours:", "AL-EIG (λ = 0)  vs.  AL-PEIG (λ = 0.32)."),
+        ("Stats:", "800 bootstrap CIs + Wilcoxon tests."),
+        ("Seed:", "PYTHONHASHSEED = 0  ·  seed = 2026."),
+        ("Runtime:", "~99 s offline (httpx==0.29.0 pinned)."),
+    ], size=15, space_after=13, line_spacing=1.20)
 
     set_notes(s7, "To ensure zero data leakage and full reproducibility, we evaluate 150 simulated cold-start learners whose true mastery is sampled topologically along the DAG. Ground-truth utility heavily penalizes missing hard prerequisites. All code, seeds, and JSON outputs are reproducible offline in ~99 seconds with PYTHONHASHSEED=0.")
 
