@@ -39,7 +39,7 @@ session_manager = SessionManager(catalog)
 
 class StartSessionRequest(BaseModel):
     initial_prompt: str = Field(..., min_length=2, max_length=1000)
-    policy: Policy = "al_peig"
+    policy: Policy = "al_eig"
     architecture: Architecture = "hybrid"
     max_turns: int = Field(default=6, ge=0, le=10)
 

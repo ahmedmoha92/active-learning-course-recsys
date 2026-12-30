@@ -45,7 +45,7 @@ class SessionManager:
     def start_session(
         self,
         initial_prompt: str,
-        policy: Policy = "al_peig",
+        policy: Policy = "al_eig",
         architecture: Architecture = "hybrid",
         max_turns: int = 6,
     ) -> dict:

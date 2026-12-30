@@ -355,7 +355,7 @@ class ActiveLearningSelector:
                 return None, "diminishing_information_gain", ranked
             return chosen, "max_expected_information_gain", ranked
 
-        # al_peig (Proposed Pedagogical EIG)
+        # al_peig (Risk-weighted Pedagogical EIG variant)
         chosen = scored[0]
         if enforce_stopping and turn >= 2 and chosen.eig < self.min_eig_threshold and chosen.risk_bonus < 0.08:
             return None, "diminishing_pedagogical_gain", scored

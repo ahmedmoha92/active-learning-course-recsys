@@ -508,10 +508,10 @@ def build_deck():
         ("vs. Passive:", "Massive gains on NDCG@5 (+0.4179, p=5.4e−21, d=1.201), MRR (+0.3772), Hit@1 (+37.3 pp)."),
         ("vs. Random:", "Large gains across every metric (NDCG@5 +0.3058, p=1.1e−15)."),
         ("vs. Static:", "Matches NDCG@5 (p=0.876; Static higher Hit@5), wins strict Hit@1 (+16.7 pp, p=0.002), MRR (p=0.010), U-Ratio (p=0.001)."),
-        ("vs. Greedy LLM:", "Modest advantage on NDCG@5 (+0.0480, uncorrected p=0.021); non-significant on MRR & Hit@1."),
+        ("vs. Greedy LLM*:", "Modest advantage on NDCG@5 (+0.0480, uncorrected p=0.021); rule-based proxy, no live LLM."),
     ], size=12.5, space_after=10, line_spacing=1.20)
 
-    set_notes(s8, "This is our core RQ2 result. Just 6 active-learning questions more than double NDCG@5 and MRR compared to passive cold-start, reaching 92.8% of the oracle optimal course's utility. Compared to static onboarding, AL-EIG wins significantly on strict Hit@1, MRR, and Utility Ratio. Against the greedy LLM heuristic, we observe a modest advantage on NDCG@5 (+0.0480, uncorrected p=0.021) — we are careful not to over-claim significance there given multiple comparisons.")
+    set_notes(s8, "This is our core RQ2 result. Just 6 active-learning questions more than double NDCG@5 and MRR compared to passive cold-start, reaching 92.8% of the oracle optimal course's utility. Compared to static onboarding, AL-EIG wins significantly on strict Hit@1, MRR, and Utility Ratio. Against Greedy LLM (a hand-crafted rule mimicking an LLM CRS; no live LLM is called in the offline benchmark, though an optional Gemini adapter exists in the code), we observe a modest advantage on NDCG@5 (+0.0480, uncorrected p=0.021).")
 
     # ------------------------------------------------------------------
     # SLIDE 9 — Query Budget Curves & AL-PEIG Lesson
@@ -531,12 +531,12 @@ def build_deck():
     add_rect(s9, Inches(9.05), Inches(4.02), Inches(3.63), Inches(2.65), fill=AMBER_LIGHT, line=RGBColor(0xFD, 0xE6, 0x8A), radius=True)
     add_text(s9, Inches(9.30), Inches(4.22), Inches(3.15), Inches(0.36), "⚠  Why AL-PEIG Hurt", size=16, color=AMBER, bold=True)
     add_bullets(s9, Inches(9.30), Inches(4.65), Inches(3.15), Inches(1.85), [
-        ("Over-weighting risk:", "With λ = 0.32, raw ΔRisk rivals EIG in magnitude."),
-        ("Premature probing:", "Asks prerequisite skills before disambiguating the target domain."),
+        ("Same Turn 1:", "Asks the domain first, just like AL-EIG."),
+        ("Hypothesis:", "Risk bonus seems to favor central, less discriminative prereqs (Linux, programming) — to be verified."),
         ("Measured cost:", "−0.0620 NDCG@5 (p=0.023) and −0.0886 MRR (p=0.010) vs. pure AL-EIG."),
     ], size=12.5, space_after=8, bullet_color=AMBER)
 
-    set_notes(s9, "Looking turn by turn, proactive querying delivers massive gains right away. One very interesting negative finding is that AL-PEIG with lambda = 0.32 actually hurt ranking quality compared to pure AL-EIG — because a heavy risk bonus distracts the agent into probing prerequisite skills before it even knows which domain the learner wants.")
+    set_notes(s9, "Looking turn by turn, proactive querying delivers massive gains right away. One interesting negative finding is that AL-PEIG with lambda = 0.32 hurt ranking quality compared to pure AL-EIG. Both policies ask the domain question first; the difference appears afterward, where AL-PEIG's risk bonus seems to favor central foundational prerequisites like Linux or programming that are less discriminative for final course ranking — a hypothesis to verify.")
 
     # ------------------------------------------------------------------
     # SLIDE 10 — Robustness to Self-Report Noise

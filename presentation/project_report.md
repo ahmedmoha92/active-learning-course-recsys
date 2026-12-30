@@ -65,8 +65,8 @@ Then open `http://localhost:5173`.
 
 ### Headline Findings
 - **Vs. Passive:** `NDCG@5` **+120.9%** ($p = 5.4 \times 10^{-21}$, $d = 1.201$), `NDCG@10` **+98.4%**, `MRR` **+135.5%** ($p = 8.3 \times 10^{-16}$), strict `Hit@1` **0.120 → 0.493**, `U-Ratio` **0.656 → 0.928**.
-- **Vs. Active Baselines (Targeted Gains):** Against Static Onboarding (which matches `NDCG@5`, $p = 0.876$, and has higher `Hit@5`), AL-EIG wins significantly on strict `Hit@1` (`+16.7 pp`, $p = 0.0023$), `MRR` (`+0.1018`, $p = 0.0095$), and `U-Ratio` (`+0.0381`, $p = 0.0007$). Against Greedy LLM, AL-EIG shows a modest advantage on `NDCG@5` (`+0.0480`, uncorrected $p = 0.0210$, which may not survive multiple-comparison correction), with non-significant edges on `MRR` and `Hit@1`.
-- **AL-PEIG finding:** Over-weighting risk ($\lambda = 0.32$) hurts ranking quality (`−0.0620` NDCG@5 vs. AL-EIG) because it probes concepts before disambiguating the learner's target domain.
+- **Vs. Active Baselines (Targeted Gains):** Against Static Onboarding (which matches `NDCG@5`, $p = 0.876$, and has higher `Hit@5`), AL-EIG wins significantly on strict `Hit@1` (`+16.7 pp`, $p = 0.0023$), `MRR` (`+0.1018`, $p = 0.0095$), and `U-Ratio` (`+0.0381`, $p = 0.0007$). Against Greedy LLM *(a hand-crafted rule mimicking an LLM CRS; no live LLM is called in the offline benchmark)*, AL-EIG shows a modest advantage on `NDCG@5` (`+0.0480`, uncorrected $p = 0.0210$, which may not survive multiple-comparison correction), with non-significant edges on `MRR` and `Hit@1`.
+- **AL-PEIG finding:** Over-weighting risk ($\lambda = 0.32$) hurts ranking quality (`−0.0620` NDCG@5 vs. AL-EIG). Like AL-EIG, AL-PEIG asks the domain first; afterward, its risk bonus appears to favor central foundational prerequisites (e.g., Linux, programming) that are less discriminative — a hypothesis to verify.
 - **Noise robustness (`N = 100`, `T = 6`):** AL-EIG leads from **0%** noise (`NDCG@5 = 0.810`, `MRR = 0.707`, `Hit@1 = 0.540`) through **15%** noise (`NDCG@5 = 0.696`, `MRR = 0.617`, `Hit@1 = 0.460`), while Static slightly edges `NDCG@5` at extreme **25%** noise (`0.615` vs. `0.606`).
 
 ---

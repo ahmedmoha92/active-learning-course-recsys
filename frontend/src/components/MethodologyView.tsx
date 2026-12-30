@@ -69,7 +69,7 @@ export const MethodologyView: React.FC = () => {
               EIG(q; b_t) = H(P_t) − Σ_y P(y | b_t, q) · H(P_(t+1)(· | b_t ⊕ (q, y)))
             </div>
 
-            <strong>3. Pedagogical EIG (Proposed AL-PEIG Criterion)</strong>
+            <strong>3. Pedagogical EIG (Risk-Weighted AL-PEIG Variant)</strong>
             <div className="formula-box">
               PEIG(q; b_t) = EIG(q; b_t) + λ · ΔRisk(q; P_t){'\n'}
               ΔRisk(k; P_t) = 4·m_t(k)·(1−m_t(k)) · [0.70·Σ_(c: k∈Pre(c)) P_t(c) + 0.30·cent(k)]
@@ -122,7 +122,7 @@ export const MethodologyView: React.FC = () => {
                   <td>No</td>
                 </tr>
                 <tr className="highlight-row">
-                  <td>EduAL-KG / AL-PEIG (Ours)</td>
+                  <td>EduAL-KG / AL-EIG (Ours)</td>
                   <td><span className="badge badge-green">Yes (Closed-Loop)</span></td>
                   <td>Exact EIG</td>
                   <td>DAG + Prop.</td>

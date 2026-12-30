@@ -494,10 +494,10 @@ def build_deck():
         ("vs. Passif :", "Gains majeurs sur NDCG@5 (+0,4179, p=5,4e−21, d=1,201), MRR (+0,3772), Hit@1 (+37,3 pts)."),
         ("vs. Aléatoire :", "Supériorité nette partout (NDCG@5 +0,3058, p=1,1e−15)."),
         ("vs. Statique :", "NDCG@5 équivalent (p=0,876) ; gains sur Hit@1 (+16,7 pts, p=0,002), MRR (p=0,010), U-Ratio (p=0,001)."),
-        ("vs. Greedy LLM :", "Avantage modeste sur NDCG@5 (+0,0480, p=0,021 non corrigé) ; non significatif sur MRR/Hit@1."),
+        ("vs. Greedy LLM* :", "Avantage modeste NDCG@5 (+0,0480, p=0,021 non corrigé) ; règle heuristique, sans LLM actif."),
     ], size=12.5, space_after=10, line_spacing=1.20)
 
-    set_notes(s8, "C'est notre résultat central RQ2. En 6 questions, AL-EIG fait plus que doubler le NDCG@5 et le MRR par rapport au démarrage passif, atteignant 92,8 % de l'utilité optimale. Face à l'heuristique Greedy LLM, nous notons un avantage modeste sur NDCG@5 (p=0,021 non corrigé) sans sur-interpréter compte tenu des tests multiples.")
+    set_notes(s8, "C'est notre résultat central RQ2. En 6 questions, AL-EIG fait plus que doubler le NDCG@5 et le MRR par rapport au démarrage passif, atteignant 92,8 % de l'utilité optimale. À noter : Greedy LLM est une règle écrite à la main qui imite un LLM — aucun LLM n'est appelé dans le benchmark hors ligne (un adaptateur Gemini optionnel existe dans le code mais n'est pas utilisé). Face à elle, l'avantage sur NDCG@5 reste modeste (p=0,021 non corrigé).")
 
     # ------------------------------------------------------------------
     # SLIDE 9 — Courbes par tour & résultat AL-PEIG
@@ -517,12 +517,12 @@ def build_deck():
     add_rect(s9, Inches(9.05), Inches(4.02), Inches(3.63), Inches(2.65), fill=AMBER_LIGHT, line=RGBColor(0xFD, 0xE6, 0x8A), radius=True)
     add_text(s9, Inches(9.30), Inches(4.22), Inches(3.15), Inches(0.36), "⚠  Pourquoi AL-PEIG recule", size=16, color=AMBER, bold=True)
     add_bullets(s9, Inches(9.30), Inches(4.65), Inches(3.15), Inches(1.85), [
-        ("Poids excessif :", "Avec λ = 0,32, ΔRisk rivalise avec l’EIG."),
-        ("Sondage prématuré :", "Interroge les prérequis avant de cerner le domaine."),
+        ("Même tour 1 :", "Pose la question du domaine en premier, comme AL-EIG."),
+        ("Hypothèse :", "Le bonus de risque semble favoriser des prérequis centraux mais peu discriminants (Linux, prog.) — à vérifier."),
         ("Coût mesuré :", "−0,0620 NDCG@5 (p=0,023) et −0,0886 MRR (p=0,010)."),
     ], size=12.5, space_after=8, bullet_color=AMBER)
 
-    set_notes(s9, "Tour par tour, les gains les plus forts surviennent dès la première question. Résultat négatif intéressant : AL-PEIG avec lambda = 0,32 dégrade le classement car un bonus de risque trop élevé détourne l'agent vers les prérequis avant d'avoir identifié le domaine.")
+    set_notes(s9, "Tour par tour, les gains les plus forts surviennent dès la première question. Pour AL-PEIG (lambda = 0,32), il pose la question du domaine en premier comme AL-EIG ; la différence vient après, où le bonus de risque semble favoriser des prérequis centraux mais peu discriminants (Linux, programmation). C'est une hypothèse à vérifier.")
 
     # ------------------------------------------------------------------
     # SLIDE 10 — Robustesse au bruit déclaratif

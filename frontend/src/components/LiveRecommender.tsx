@@ -28,8 +28,8 @@ interface Props {
 }
 
 const POLICY_LABELS: Record<Policy, string> = {
-  al_peig: 'AL-PEIG (Proposed: EIG + Prereq Risk)',
-  al_eig: 'AL-EIG (Expected Info Gain)',
+  al_eig: 'AL-EIG (Proposed: Expected Info Gain)',
+  al_peig: 'AL-PEIG (EIG + Prereq Risk, λ=0.32)',
   greedy_llm: 'Greedy LLM Heuristic (Baseline)',
   static: 'Static Onboarding Order',
   random: 'Random Querying',
@@ -67,7 +67,7 @@ export const LiveRecommender: React.FC<Props> = ({
   const [prompt, setPrompt] = useState(
     'I want to learn data engineering; I know basic Python, but no SQL.',
   )
-  const [policy, setPolicy] = useState<Policy>('al_peig')
+  const [policy, setPolicy] = useState<Policy>('al_eig')
   const [arch, setArch] = useState<Architecture>('hybrid')
   const [maxTurns, setMaxTurns] = useState<number>(6)
   const [replyText, setReplyText] = useState('')

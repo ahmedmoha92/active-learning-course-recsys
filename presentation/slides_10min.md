@@ -120,7 +120,7 @@
   - **$N = 150$** cold-start learners (seed `2026`): 42% novice, 38% intermediate, 20% experienced
   - **55%** vague domain-omitted opening prompts
   - **Budget:** $T = 6$ turns · **Default noise:** $\eta = 5\%$ slip/guess
-- **6 Policies:** Passive, Random, Static Onboarding, Greedy LLM Heuristic, **AL-EIG ($\lambda=0$)**, AL-PEIG ($\lambda=0.32$)
+- **6 Policies:** Passive, Random, Static Onboarding, Greedy LLM Heuristic *(hand-crafted rule mimicking an LLM CRS; no live LLM evaluated)*, **AL-EIG ($\lambda=0$)**, AL-PEIG ($\lambda=0.32$)
 - **Stats:** 800-sample bootstrap (95% CI) + paired Wilcoxon signed-rank tests
 
 **Speaker Notes:**
@@ -152,11 +152,11 @@
 - **AL-EIG** sustains the **highest MRR** through Turn 6
 - **Why did AL-PEIG ($\lambda=0.32$) underperform?**
   - Raw $\Delta\mathrm{Risk}$ rivals $\mathrm{EIG}$ in magnitude
-  - Over-weighting risk early probes **concepts before disambiguating the domain**
+  - Queries the **domain first**, just like AL-EIG; afterward, its risk bonus **appears to favor central foundational prerequisites** (e.g., Linux, programming) that are less discriminative — *a hypothesis to verify*
   - Costs `−0.0620` NDCG@5 ($p=0.023$) and `−0.0886` MRR ($p=0.010$)
 
 **Speaker Notes:**
-> Looking turn by turn, proactive querying delivers massive gains right away. One very interesting negative finding is that AL-PEIG with $\lambda = 0.32$ actually hurt ranking quality compared to pure AL-EIG — because a heavy risk bonus distracts the agent into probing prerequisite skills before it even knows which domain the learner wants.
+> Looking turn by turn, proactive querying delivers massive gains right away. One interesting negative finding is that AL-PEIG with $\lambda = 0.32$ hurt ranking quality compared to pure AL-EIG. Both policies ask the domain first; the difference appears afterward, where AL-PEIG's risk bonus appears to favor central foundational prerequisites (Linux, programming) that are less discriminative — a hypothesis to verify.
 
 ---
 
