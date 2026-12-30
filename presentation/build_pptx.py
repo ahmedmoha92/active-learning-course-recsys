@@ -181,9 +181,6 @@ def add_chrome(slide, title: str, section: str, slide_num: int, total: int, spea
     add_rect(slide, Inches(0), Inches(0), SLIDE_W, Inches(0.08), fill=BLUE, line=None)
     # Section kicker
     add_text(slide, Inches(0.65), Inches(0.28), Inches(7.5), Inches(0.32), section.upper(), size=11, color=BLUE, bold=True)
-    # Timing pill (top right, no student names)
-    add_rect(slide, Inches(11.18), Inches(0.24), Inches(1.50), Inches(0.34), fill=BLUE_LIGHT, line=BLUE_BORDER, radius=True, line_pt=0.75)
-    add_text(slide, Inches(11.18), Inches(0.24), Inches(1.50), Inches(0.34), timing, size=10.5, color=BLUE, bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
     # Title
     add_text(slide, Inches(0.65), Inches(0.56), Inches(12.0), Inches(0.62), title, size=28, color=NAVY, bold=True, font_name=FONT_HEAD)
     # Thin divider

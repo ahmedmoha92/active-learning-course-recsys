@@ -178,8 +178,6 @@ def add_chrome(slide, title: str, section: str, slide_num: int, total: int, spea
     set_slide_bg(slide, WHITE)
     add_rect(slide, Inches(0), Inches(0), SLIDE_W, Inches(0.08), fill=BLUE, line=None)
     add_text(slide, Inches(0.65), Inches(0.28), Inches(7.5), Inches(0.32), section.upper(), size=11, color=BLUE, bold=True)
-    add_rect(slide, Inches(11.18), Inches(0.24), Inches(1.50), Inches(0.34), fill=BLUE_LIGHT, line=BLUE_BORDER, radius=True, line_pt=0.75)
-    add_text(slide, Inches(11.18), Inches(0.24), Inches(1.50), Inches(0.34), timing, size=10.5, color=BLUE, bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
     add_text(slide, Inches(0.65), Inches(0.56), Inches(12.0), Inches(0.62), title, size=27, color=NAVY, bold=True, font_name=FONT_HEAD)
     add_rect(slide, Inches(0.65), Inches(1.22), Inches(12.03), Inches(0.02), fill=BORDER, line=None)
     add_rect(slide, Inches(0.65), Inches(7.00), Inches(12.03), Inches(0.015), fill=BORDER, line=None)
