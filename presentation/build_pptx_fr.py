@@ -178,9 +178,8 @@ def add_chrome(slide, title: str, section: str, slide_num: int, total: int, spea
     set_slide_bg(slide, WHITE)
     add_rect(slide, Inches(0), Inches(0), SLIDE_W, Inches(0.08), fill=BLUE, line=None)
     add_text(slide, Inches(0.65), Inches(0.28), Inches(7.5), Inches(0.32), section.upper(), size=11, color=BLUE, bold=True)
-    pill_text = f"{speaker}  ·  {timing}"
-    add_rect(slide, Inches(9.35), Inches(0.24), Inches(3.33), Inches(0.34), fill=BLUE_LIGHT, line=BLUE_BORDER, radius=True, line_pt=0.75)
-    add_text(slide, Inches(9.35), Inches(0.24), Inches(3.33), Inches(0.34), pill_text, size=10, color=BLUE, bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
+    add_rect(slide, Inches(11.18), Inches(0.24), Inches(1.50), Inches(0.34), fill=BLUE_LIGHT, line=BLUE_BORDER, radius=True, line_pt=0.75)
+    add_text(slide, Inches(11.18), Inches(0.24), Inches(1.50), Inches(0.34), timing, size=10.5, color=BLUE, bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
     add_text(slide, Inches(0.65), Inches(0.56), Inches(12.0), Inches(0.62), title, size=27, color=NAVY, bold=True, font_name=FONT_HEAD)
     add_rect(slide, Inches(0.65), Inches(1.22), Inches(12.03), Inches(0.02), fill=BORDER, line=None)
     add_rect(slide, Inches(0.65), Inches(7.00), Inches(12.03), Inches(0.015), fill=BORDER, line=None)
@@ -212,20 +211,20 @@ def build_deck():
     add_text(s1, Inches(0.90), Inches(1.05), Inches(4.55), Inches(0.42), "SYSTÈMES DE RECOMMANDATION  ·  FOCUS RQ2", size=11, color=WHITE, bold=True, align=PP_ALIGN.CENTER, valign=MSO_ANCHOR.MIDDLE)
 
     add_text(
-        s1, Inches(0.90), Inches(1.78), Inches(8.6), Inches(2.15),
-        "Questionnement Pédagogique Proactif\npour la Recommandation Éducative\nen Démarrage à Froid",
-        size=36, color=WHITE, bold=True, line_spacing=1.20, font_name=FONT_HEAD
+        s1, Inches(0.90), Inches(1.85), Inches(8.6), Inches(1.95),
+        "Questionnement Pédagogique\nProactif en Démarrage à Froid",
+        size=37, color=WHITE, bold=True, line_spacing=1.22, font_name=FONT_HEAD
     )
     add_text(
-        s1, Inches(0.90), Inches(4.32), Inches(8.4), Inches(0.55),
-        "Qualité de classement & robustesse au bruit déclaratif  ·  EduAL-KG",
+        s1, Inches(0.90), Inches(3.98), Inches(8.4), Inches(0.55),
+        "Recommandation éducative · Robustesse au bruit  (EduAL-KG)",
         size=18, color=RGBColor(0x93, 0xC5, 0xFD)
     )
 
-    add_rect(s1, Inches(0.90), Inches(5.12), Inches(2.0), Inches(0.045), fill=TEAL, line=None)
-    add_text(s1, Inches(0.90), Inches(5.40), Inches(8.5), Inches(0.42), "Mohati Ahmed   &   En-Naqadi Anas", size=18, color=WHITE, bold=True)
-    add_text(s1, Inches(0.90), Inches(5.88), Inches(8.5), Inches(0.36), "Université Cadi Ayyad, Marrakech, Maroc", size=14, color=RGBColor(0xCB, 0xD5, 0xE1))
-    add_text(s1, Inches(0.90), Inches(6.36), Inches(8.8), Inches(0.34), "a.mohati1193@uca.ac.ma  ·  a.ennaqadi5021@uca.ac.ma", size=12, color=RGBColor(0x94, 0xA3, 0xB8), font_name="Consolas")
+    add_rect(s1, Inches(0.90), Inches(4.92), Inches(2.0), Inches(0.045), fill=TEAL, line=None)
+    add_text(s1, Inches(0.90), Inches(5.26), Inches(8.5), Inches(0.42), "Mohati Ahmed   &   En-Naqadi Anas", size=19, color=WHITE, bold=True)
+    add_text(s1, Inches(0.90), Inches(5.78), Inches(8.5), Inches(0.38), "Université Cadi Ayyad, Marrakech, Maroc", size=14, color=RGBColor(0xCB, 0xD5, 0xE1))
+    add_text(s1, Inches(0.90), Inches(6.28), Inches(8.8), Inches(0.34), "github.com/ahmedmoha92/active-learning-course-recsys", size=12, color=RGBColor(0x94, 0xA3, 0xB8), font_name="Consolas")
 
     kpis = [
         ("+120,9 %", "NDCG@5 vs. Passif", TEAL),
@@ -246,28 +245,28 @@ def build_deck():
     s2 = prs.slides.add_slide(blank)
     add_chrome(s2, "Contexte & Démarrage à Froid Complet", "Motivation", 2, TOTAL, "Mohati Ahmed", "0:30–1:20")
 
-    add_rect(s2, Inches(0.65), Inches(1.55), Inches(7.15), Inches(2.45), fill=CARD, line=BORDER, radius=True)
-    add_text(s2, Inches(0.95), Inches(1.78), Inches(6.6), Inches(0.40), "Spécificité de l’éducation", size=19, color=NAVY, bold=True)
-    add_bullets(s2, Inches(0.95), Inches(2.30), Inches(6.55), Inches(1.50), [
-        ("Orientation, pas pénurie :", "Adapter le niveau plutôt que la popularité."),
-        ("Prérequis stricts :", "Manquer SQL/Python provoque l’abandon."),
-        ("Démarrage à froid total :", "Zéro inscription, clic ou historique de quiz."),
-    ], size=16, space_after=14, line_spacing=1.22)
+    add_rect(s2, Inches(0.65), Inches(1.55), Inches(7.15), Inches(2.38), fill=CARD, line=BORDER, radius=True)
+    add_text(s2, Inches(0.95), Inches(1.78), Inches(6.6), Inches(0.40), "Pourquoi l’éducation est unique", size=18.5, color=NAVY, bold=True)
+    add_bullets(s2, Inches(0.95), Inches(2.30), Inches(6.55), Inches(1.48), [
+        ("Niveau :", "Orienter selon les acquis."),
+        ("Prérequis :", "Manquer SQL/Python bloque."),
+        ("À froid :", "Zéro historique de quiz."),
+    ], size=16.5, space_after=15, line_spacing=1.22)
 
-    add_rect(s2, Inches(0.65), Inches(4.28), Inches(7.15), Inches(1.40), fill=BLUE_LIGHT, line=BLUE_BORDER, radius=True)
-    add_text(s2, Inches(0.95), Inches(4.46), Inches(6.6), Inches(0.28), "REQUÊTE INITIALE AMBIGUË", size=10, color=BLUE, bold=True)
-    add_text(s2, Inches(0.95), Inches(4.82), Inches(6.55), Inches(0.68), "« Je veux apprendre le data engineering ;\nje maîtrise Python de base, mais pas SQL. »", size=18.5, color=NAVY, italic=True, bold=True, line_spacing=1.22)
+    add_rect(s2, Inches(0.65), Inches(4.22), Inches(7.15), Inches(1.44), fill=BLUE_LIGHT, line=BLUE_BORDER, radius=True)
+    add_text(s2, Inches(0.95), Inches(4.42), Inches(6.6), Inches(0.28), "EXEMPLE DE REQUÊTE", size=10, color=BLUE, bold=True)
+    add_text(s2, Inches(0.95), Inches(4.78), Inches(6.55), Inches(0.72), "« Data engineering : Python ok,\nmais pas SQL. »", size=19.5, color=NAVY, italic=True, bold=True, line_spacing=1.24)
 
-    add_rect(s2, Inches(8.15), Inches(1.55), Inches(4.53), Inches(2.05), fill=RED_SOFT, line=RGBColor(0xFE, 0xCA, 0xCA), radius=True)
-    add_text(s2, Inches(8.45), Inches(1.80), Inches(4.0), Inches(0.38), "✗  RecSys passifs", size=18, color=RED, bold=True)
-    add_text(s2, Inches(8.45), Inches(2.32), Inches(3.95), Inches(1.00), "Devinent à l’aveugle.\nNe peuvent pas sonder les prérequis.", size=15, color=NAVY_SOFT, line_spacing=1.35)
+    add_rect(s2, Inches(8.15), Inches(1.55), Inches(4.53), Inches(1.98), fill=RED_SOFT, line=RGBColor(0xFE, 0xCA, 0xCA), radius=True)
+    add_text(s2, Inches(8.45), Inches(1.82), Inches(4.0), Inches(0.38), "✗  RecSys passifs", size=18, color=RED, bold=True)
+    add_text(s2, Inches(8.45), Inches(2.38), Inches(3.95), Inches(0.92), "Devinent à l’aveugle.\nSans poser de questions.", size=15.5, color=NAVY_SOFT, line_spacing=1.35)
 
-    add_rect(s2, Inches(8.15), Inches(3.90), Inches(4.53), Inches(2.05), fill=AMBER_LIGHT, line=RGBColor(0xFD, 0xE6, 0x8A), radius=True)
-    add_text(s2, Inches(8.45), Inches(4.15), Inches(4.0), Inches(0.38), "⚠  LLM zero-shot", size=18, color=AMBER, bold=True)
-    add_text(s2, Inches(8.45), Inches(4.67), Inches(3.95), Inches(1.00), "Dialogue fluide, mais aucun critère\nformel pour choisir la meilleure question.", size=15, color=NAVY_SOFT, line_spacing=1.35)
+    add_rect(s2, Inches(8.15), Inches(3.84), Inches(4.53), Inches(1.98), fill=AMBER_LIGHT, line=RGBColor(0xFD, 0xE6, 0x8A), radius=True)
+    add_text(s2, Inches(8.45), Inches(4.11), Inches(4.0), Inches(0.38), "⚠  LLM zero-shot", size=18, color=AMBER, bold=True)
+    add_text(s2, Inches(8.45), Inches(4.67), Inches(3.95), Inches(0.92), "Dialogue fluide, mais\nsans critère mathématique.", size=15.5, color=NAVY_SOFT, line_spacing=1.35)
 
-    add_rect(s2, Inches(0.65), Inches(5.96), Inches(7.15), Inches(0.76), fill=TEAL_LIGHT, line=RGBColor(0x99, 0xF6, 0xE4), radius=True)
-    add_text(s2, Inches(0.95), Inches(6.02), Inches(6.6), Inches(0.64), "✓  Objectif : séparer le langage du questionnement mathématique.", size=15, color=TEAL, bold=True, valign=MSO_ANCHOR.MIDDLE)
+    add_rect(s2, Inches(0.65), Inches(5.96), Inches(7.15), Inches(0.74), fill=TEAL_LIGHT, line=RGBColor(0x99, 0xF6, 0xE4), radius=True)
+    add_text(s2, Inches(0.95), Inches(6.01), Inches(6.6), Inches(0.64), "✓  Séparer le langage du choix optimal de question.", size=15, color=TEAL, bold=True, valign=MSO_ANCHOR.MIDDLE)
 
     set_notes(s2, "Sur les plateformes MOOC, la difficulté n'est pas de trouver des cours, mais de choisir le bon niveau. Contrairement au cinéma, les cours ont des chaînes strictes de prérequis. Les systèmes passifs devinent à l'aveugle, tandis que les LLM posent des questions heuristiques sans garantie mathématique de réduire l'incertitude.")
 
